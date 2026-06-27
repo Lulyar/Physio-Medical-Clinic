@@ -1,0 +1,4073 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistem Manajemen Klinik Fisioterapi — Pendaftaran, Jadwal, Rekam Medis, dan Laporan" />
+  <title>Physio Medical Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <style>
+    /* ========================================================
+       CSS RESET & VARIABLES
+    ======================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0F172A;
+      --navy-light: #1E293B;
+      --navy-lighter: #334155;
+      --white: #FFFFFF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --teal: #4F46E5;
+      --teal-light: #EEF2FF;
+      --coral: #D97706;
+      --coral-light: #FEF3C7;
+      --red: #EF4444;
+      --red-light: #FEF2F2;
+      --blue: #3B82F6;
+      --blue-light: #EFF6FF;
+      --green: #22C55E;
+      --green-light: #F0FDF4;
+      --purple: #8B5CF6;
+      --purple-light: #F5F3FF;
+      --yellow: #EAB308;
+      --yellow-light: #FEFCE8;
+      --sidebar-w: 260px;
+      --sidebar-w-collapsed: 0px;
+      --header-h: 64px;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { font-size: 14px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ========================================================
+       SCROLLBAR
+    ======================================================== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+    /* ========================================================
+       LOGIN PAGE REDESIGN
+    ======================================================== */
+    #loginPage {
+      display: flex;
+      min-height: 100vh;
+      background: #F8FAFC;
+      width: 100%;
+    }
+
+    /* Left Side: Desktop-Only Hero Area */
+    .login-hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 45%;
+      max-width: 580px;
+      background: var(--navy);
+      padding: 48px;
+      color: var(--white);
+      border-right: 1px solid var(--navy-lighter);
+      flex-shrink: 0;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-logo-circle {
+      width: 40px;
+      height: 40px;
+      background: var(--teal);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-circle .material-icons-round {
+      font-size: 22px;
+      color: var(--white);
+    }
+
+    .hero-brand-text h2 {
+      font-size: 1.063rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .hero-brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .hero-content {
+      margin: auto 0;
+      padding: 40px 0;
+    }
+
+    .hero-content h1 {
+      font-size: 2.125rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 0.938rem;
+      color: #94A3B8;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    .hero-features {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-feature-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .hero-feature-item .icon-check {
+      color: var(--teal);
+      font-size: 22px;
+      margin-top: 1px;
+    }
+
+    .hero-feature-item h3 {
+      font-size: 0.938rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .hero-feature-item p {
+      font-size: 0.813rem;
+      color: #94A3B8;
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
+    .hero-footer {
+      font-size: 0.813rem;
+      color: #64748B;
+    }
+
+    /* Right Side: Form Area */
+    .login-form-area {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      background: #F8FAFC;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 48px;
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-header {
+      margin-bottom: 32px;
+    }
+
+    .login-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .login-header p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .mobile-logo-header {
+      display: none;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .mobile-logo-circle {
+      width: 56px;
+      height: 56px;
+      background: var(--teal);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .mobile-logo-circle .material-icons-round {
+      font-size: 30px;
+      color: var(--white);
+    }
+
+    .mobile-logo-header h2 {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .mobile-logo-header p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Styled Login Inputs */
+    .login-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .login-input-wrapper input {
+      padding-left: 42px !important;
+      padding-right: 42px !important;
+      height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .login-input-wrapper input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .login-input-wrapper .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      font-size: 20px;
+      pointer-events: none;
+      transition: color var(--transition);
+    }
+
+    .login-input-wrapper input:focus + .input-icon {
+      color: var(--teal);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 20px;
+      user-select: none;
+      transition: color var(--transition);
+    }
+
+    .password-toggle:hover {
+      color: var(--text-secondary);
+    }
+
+    .btn-login {
+      height: 44px;
+      font-size: 0.938rem;
+      margin-top: 8px;
+    }
+
+    /* Credentials helper */
+    .credentials-info-box {
+      margin-top: 32px;
+      background: #F1F5F9;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      border-left: 4px solid var(--teal);
+    }
+
+    .credentials-info-box .info-title {
+      font-size: 0.813rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .credentials-info-box .info-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .credential-row {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-badge {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.688rem;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .badge-admin {
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    .badge-terapis {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+
+    /* Responsive login view */
+    @media (max-width: 1023px) {
+      .login-hero {
+        display: none;
+      }
+      .login-form-area {
+        background: var(--navy);
+        padding: 20px;
+      }
+      .login-card {
+        border: none;
+        box-shadow: var(--shadow-lg);
+        padding: 40px 24px;
+      }
+      .mobile-logo-header {
+        display: block;
+      }
+      .login-header {
+        display: none;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.813rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      background: var(--white);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      line-height: 1.4;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .btn-primary:hover { background: #0B7C72; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--border); }
+
+    .btn-danger {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-danger:hover { background: #DC2626; }
+
+    .btn-coral {
+      background: var(--coral);
+      color: var(--white);
+    }
+
+    .btn-coral:hover { background: #EA6C0B; }
+
+    .btn-full { width: 100%; }
+
+    .btn-sm { padding: 6px 12px; font-size: 0.75rem; }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-error {
+      background: var(--red-light);
+      color: var(--red);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.813rem;
+      margin-bottom: 16px;
+      display: none;
+      border-left: 3px solid var(--red);
+    }
+
+    /* ========================================================
+       MAIN LAYOUT
+    ======================================================== */
+    #appLayout { display: none; }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--navy);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition);
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--navy-lighter);
+    }
+
+    .sidebar-brand .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--teal);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand .brand-icon .material-icons-round { font-size: 22px; color: var(--white); }
+
+    .sidebar-brand h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .sidebar-brand span {
+      font-size: 0.688rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 12px;
+      list-style: none;
+    }
+
+    .sidebar-nav li { margin-bottom: 2px; }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      color: #CBD5E1;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--navy-light);
+      color: var(--white);
+    }
+
+    .sidebar-nav a.active {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .sidebar-nav a .material-icons-round { font-size: 20px; }
+
+    .sidebar-nav .nav-divider {
+      height: 1px;
+      background: var(--navy-lighter);
+      margin: 12px 0;
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--navy-lighter);
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-user .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.813rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .sidebar-user .user-info { overflow: hidden; }
+
+    .sidebar-user .user-name {
+      font-size: 0.813rem;
+      font-weight: 600;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-user .user-role {
+      font-size: 0.688rem;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 8px;
+      background: var(--navy-lighter);
+      color: #CBD5E1;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.813rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .btn-logout:hover { background: var(--red); color: var(--white); }
+
+    /* Main Content */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+      transition: margin-left var(--transition);
+    }
+
+    .topbar {
+      height: var(--header-h);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-primary);
+      padding: 4px;
+    }
+
+    .topbar-title h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .topbar-title p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-date {
+      font-size: 0.813rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .content-area {
+      padding: 24px 28px;
+    }
+
+    /* Page sections */
+    .page { display: none; animation: fadeIn 0.3s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================================================
+       STAT CARDS
+    ======================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border-left: 4px solid var(--teal);
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .stat-card.orange { border-left-color: var(--coral); }
+    .stat-card.red { border-left-color: var(--red); }
+    .stat-card.blue { border-left-color: var(--blue); }
+    .stat-card.green { border-left-color: var(--green); }
+    .stat-card.purple { border-left-color: var(--purple); }
+
+    .stat-card .stat-label {
+      font-size: 0.688rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-card .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .stat-card .stat-value.text-sm {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* ========================================================
+       TABLE
+    ======================================================== */
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .table-toolbar .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .table-toolbar .search-box input {
+      width: 100%;
+      padding: 8px 14px 8px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .table-toolbar .search-box input:focus { border-color: var(--teal); }
+
+    .table-toolbar .search-box .material-icons-round,
+    .table-toolbar .search-box iconify-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 6px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-tab:hover { border-color: var(--teal); color: var(--teal); }
+
+    .filter-tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+    }
+
+    .card-panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-panel-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-panel-header h4 {
+      font-size: 0.938rem;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid #000000;
+    }
+
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #000000;
+      background: #E2E8F0;
+      border: 1px solid #000000;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      font-size: 0.813rem;
+      color: var(--text-primary);
+      border: 1px solid #000000;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover { background: #F1F5F9; }
+
+    tbody tr:nth-child(even) { background: #FAFBFC; }
+    tbody tr:nth-child(even):hover { background: #F8FAFC; }
+
+    .td-name {
+      font-weight: 600;
+    }
+
+    .td-sub {
+      font-size: 0.688rem;
+      color: var(--text-muted);
+    }
+
+    /* Status badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.688rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-menunggu { background: var(--yellow-light); color: #A16207; }
+    .badge-proses { background: var(--blue-light); color: var(--blue); }
+    .badge-selesai { background: var(--green-light); color: #16A34A; }
+    .badge-aktif { background: var(--teal-light); color: var(--teal); }
+    .badge-nonaktif { background: var(--red-light); color: var(--red); }
+
+    .status-select {
+      padding: 4px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      background: var(--white);
+    }
+
+    /* ========================================================
+       CARD GRID (Terapis & Jenis Terapi)
+    ======================================================== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border-top: 4px solid var(--teal);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    .info-card .card-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .info-card .card-spec {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .info-card .card-desc {
+      font-size: 0.813rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .info-card .card-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .info-card .card-meta .material-icons-round { font-size: 16px; }
+
+    .info-card .card-stats {
+      display: flex;
+      gap: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-card .card-stat-item {
+      text-align: center;
+    }
+
+    .info-card .card-stat-item .num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .info-card .card-stat-item .lbl {
+      font-size: 0.688rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* Jenis Terapi card */
+    .terapi-card {
+      border-top-color: var(--coral);
+    }
+
+    .terapi-card .card-avatar {
+      background: var(--coral-light);
+      color: var(--coral);
+    }
+
+    .terapi-card .card-id {
+      font-size: 0.688rem;
+      font-weight: 700;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+
+    .terapi-card .card-durasi {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      background: var(--coral-light);
+      border-radius: 20px;
+      font-size: 0.688rem;
+      font-weight: 600;
+      color: var(--coral);
+      margin-top: 12px;
+    }
+
+    /* ========================================================
+       SLIDE PANEL (Forms)
+    ======================================================== */
+    .panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition);
+    }
+
+    .panel-overlay.open { opacity: 1; visibility: visible; }
+
+    .slide-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 480px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--white);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .slide-panel.open { transform: translateX(0); }
+
+    .panel-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .panel-header h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .panel-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    .panel-close:hover { background: var(--bg); color: var(--text-primary); }
+
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .panel-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ========================================================
+       LAPORAN — Bar Chart
+    ======================================================== */
+    .bar-chart { margin-top: 8px; }
+
+    .bar-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .bar-label {
+      width: 160px;
+      font-size: 0.813rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 32px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      padding-left: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: width 0.6s ease;
+      min-width: fit-content;
+    }
+
+    /* ========================================================
+       CEK PASIEN
+    ======================================================== */
+    .search-patient-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      max-width: 480px;
+    }
+
+    .search-patient-box input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.875rem;
+      outline: none;
+    }
+
+    .search-patient-box input:focus { border-color: var(--teal); }
+
+    .patient-profile {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .patient-profile .profile-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .patient-profile .profile-card .avatar-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .patient-profile .profile-card h4 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .profile-info-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.813rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .profile-info-row .material-icons-round { font-size: 16px; color: var(--text-muted); }
+
+    .patient-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .patient-stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      text-align: center;
+      border-top: 3px solid var(--teal);
+    }
+
+    .patient-stat-card.orange { border-top-color: var(--coral); }
+    .patient-stat-card.green { border-top-color: var(--green); }
+    .patient-stat-card.blue { border-top-color: var(--blue); }
+
+    .patient-stat-card .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .patient-stat-card .lbl {
+      font-size: 0.688rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Detail Modal */
+    .detail-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.4);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .detail-modal-overlay.open { display: flex; }
+
+    .detail-modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 560px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.3s ease;
+    }
+
+    .detail-modal .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .detail-modal .modal-header h3 { font-size: 1.063rem; font-weight: 700; }
+
+    .detail-modal .modal-body { padding: 24px; }
+
+    .detail-row {
+      display: flex;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-row:last-child { border-bottom: none; }
+
+    .detail-label {
+      width: 140px;
+      font-size: 0.813rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      font-size: 0.813rem;
+      color: var(--text-primary);
+    }
+
+    /* ========================================================
+       TOAST
+    ======================================================== */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.813rem;
+      font-weight: 500;
+      animation: slideInRight 0.3s ease;
+      border-left: 4px solid var(--teal);
+      min-width: 280px;
+    }
+
+    .toast.error { border-left-color: var(--red); }
+    .toast.warning { border-left-color: var(--yellow); }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ========================================================
+       LOADING SPINNER
+    ======================================================== */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid var(--border);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.8);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .loading-overlay.show { display: flex; }
+
+    .loading-overlay .spinner { width: 40px; height: 40px; border-width: 4px; }
+
+    .loading-overlay p { font-size: 0.875rem; color: var(--text-secondary); font-weight: 500; }
+
+    /* ========================================================
+       EMPTY STATE
+    ======================================================== */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state .material-icons-round { font-size: 48px; margin-bottom: 12px; }
+    .empty-state p { font-size: 0.875rem; }
+
+    /* ========================================================
+       RESPONSIVE
+    ======================================================== */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .hamburger { display: block; }
+
+      .slide-panel { width: 100vw; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .card-grid { grid-template-columns: 1fr; }
+
+      .table-toolbar { flex-direction: column; align-items: stretch; }
+
+      .table-toolbar .search-box { max-width: 100%; }
+
+      .filter-tabs { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+
+      .bar-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+
+      .bar-label { width: auto; text-align: left; }
+
+      .content-area { padding: 16px; }
+
+      .patient-profile { flex-direction: column; }
+
+      .search-patient-box { max-width: 100%; }
+
+      .detail-row { flex-direction: column; gap: 2px; }
+      .detail-label { width: auto; }
+
+      /* Mobile table → card view */
+      .mobile-cards .table-wrap table thead { display: none; }
+
+      .mobile-cards .table-wrap table,
+      .mobile-cards .table-wrap table tbody,
+      .mobile-cards .table-wrap table tr,
+      .mobile-cards .table-wrap table td {
+        display: block;
+      }
+
+      .mobile-cards .table-wrap table tr {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .mobile-cards .table-wrap table td {
+        padding: 3px 0;
+        border: none;
+        font-size: 0.813rem;
+      }
+
+      .mobile-cards .table-wrap table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 0.688rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .patient-stats-grid { grid-template-columns: repeat(2, 1fr); }
+      html { font-size: 13px; }
+    }
+
+    /* Sidebar overlay for mobile */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      z-index: 99;
+      display: none;
+    }
+
+    .sidebar-overlay.show { display: block; }
+
+    /* Jadwal timeline */
+    .timeline-container {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-item:last-child { border-bottom: none; }
+
+    .timeline-time {
+      width: 80px;
+      flex-shrink: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .timeline-content h5 {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .timeline-content p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Confirm dialog */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.4);
+      z-index: 400;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .confirm-overlay.open { display: flex; }
+
+    .confirm-dialog {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.3s ease;
+    }
+
+    .confirm-dialog .material-icons-round {
+      font-size: 48px;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    .confirm-dialog h4 {
+      font-size: 1.063rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .confirm-dialog p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ============================================
+     TOAST CONTAINER
+============================================ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============================================
+     LOADING OVERLAY
+============================================ -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <p>Memproses data...</p>
+</div>
+
+<!-- ============================================
+     CONFIRM DIALOG
+============================================ -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-dialog">
+    <span class="material-icons-round">warning</span>
+    <h4>Konfirmasi Hapus</h4>
+    <p id="confirmMessage">Apakah Anda yakin ingin menghapus data ini?</p>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" onclick="closeConfirm()">Batal</button>
+      <button class="btn btn-danger" id="confirmBtn" onclick="confirmAction()">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     LOGIN PAGE
+============================================ -->
+<div id="loginPage">
+  <!-- Left Side: Hero Brand Area (Desktop Only) -->
+  <div class="login-hero">
+    <div class="hero-brand">
+      <div class="hero-logo-circle">
+        <iconify-icon icon="lucide:hospital" style="font-size: 22px; color: var(--white);"></iconify-icon>
+      </div>
+      <div class="hero-brand-text">
+        <h2>Physio Clinic</h2>
+        <span>Management System</span>
+      </div>
+    </div>
+    <div class="hero-content">
+      <h1>Solusi Cerdas Manajemen Klinik Fisioterapi</h1>
+      <p>Kelola pendaftaran, rekam medis, penjadwalan terapis, dan laporan analisis performa klinik secara real-time dalam satu platform terintegrasi.</p>
+      
+      <div class="hero-features">
+        <div class="hero-feature-item">
+          <iconify-icon icon="lucide:check-circle-2" class="icon-check"></iconify-icon>
+          <div>
+            <h3>Pendaftaran Pasien Cepat</h3>
+            <p>Registrasi & antrian pasien terproses secara instan.</p>
+          </div>
+        </div>
+        <div class="hero-feature-item">
+          <iconify-icon icon="lucide:check-circle-2" class="icon-check"></iconify-icon>
+          <div>
+            <h3>Rekam Medis & Jadwal Terintegrasi</h3>
+            <p>Akses riwayat terapi & kelola jadwal kerja terapis secara dinamis.</p>
+          </div>
+        </div>
+        <div class="hero-feature-item">
+          <iconify-icon icon="lucide:check-circle-2" class="icon-check"></iconify-icon>
+          <div>
+            <h3>Laporan Performa Klinik</h3>
+            <p>Grafik distribusi terapi & statistika yang informatif.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-footer">
+      <p>&copy; 2026 Physio Medical Clinic. All rights reserved.</p>
+    </div>
+  </div>
+
+  <!-- Right Side: Login Form/Public Area -->
+  <div class="login-form-area">
+    <div class="login-card">
+      <!-- Mobile Only Logo Header -->
+      <div class="mobile-logo-header">
+        <div class="mobile-logo-circle">
+          <iconify-icon icon="lucide:hospital" style="font-size: 30px; color: var(--white);"></iconify-icon>
+        </div>
+        <h2>Physio Medical Clinic</h2>
+        <p>Sistem Manajemen Klinik</p>
+      </div>
+
+      <!-- SECTION 1: ADMIN/TERAPIS LOGIN FORM -->
+      <div id="loginFormFields">
+        <div class="login-header">
+          <h2>Selamat Datang Kembali</h2>
+          <p>Silakan masuk menggunakan akun Anda untuk mengelola klinik.</p>
+        </div>
+
+        <div class="login-error" id="loginError"></div>
+
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <div class="login-input-wrapper">
+            <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="off" />
+            <iconify-icon icon="lucide:user" class="input-icon"></iconify-icon>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label for="loginPass">Password</label>
+          <div class="login-input-wrapper">
+            <input type="password" id="loginPass" placeholder="Masukkan password" />
+            <iconify-icon icon="lucide:lock" class="input-icon"></iconify-icon>
+            <iconify-icon icon="lucide:eye-off" class="password-toggle" onclick="togglePasswordVisibility()"></iconify-icon>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full btn-login" id="loginBtn" onclick="handleLogin()">
+          <iconify-icon icon="lucide:log-in" style="font-size:18px; margin-right: 8px; vertical-align: middle;"></iconify-icon>
+          Masuk ke Dashboard
+        </button>
+
+        <div style="text-align: center; margin-top: 20px;">
+          <a href="javascript:void(0)" style="color: var(--teal); font-size: 0.875rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="togglePublicSearch(true)">
+            <iconify-icon icon="lucide:search" style="font-size: 16px;"></iconify-icon> Cek Status Pasien (Tanpa Login)
+          </a>
+        </div>
+
+        <!-- Elegantly styled credential helper box -->
+        <div class="credentials-info-box">
+          <div class="info-title">
+            <iconify-icon icon="lucide:info" style="font-size:16px; margin-right: 6px; vertical-align: middle;"></iconify-icon>
+            Akun Demo Tersedia:
+          </div>
+          <div class="info-body">
+            <div class="credential-row">
+              <span class="role-badge badge-admin">Admin</span>
+              <span>U: <strong>admin</strong> / P: <strong>admin123</strong></span>
+            </div>
+            <div class="credential-row">
+              <span class="role-badge badge-terapis">Terapis</span>
+              <span>U: <strong>terapis</strong> / P: <strong>terapis123</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: PUBLIC PATIENT CHECKER (WITHOUT LOGIN) -->
+      <div id="publicSearchFields" style="display: none;">
+        <div class="login-header" style="display: block;">
+          <h2>Lacak Terapi Pasien</h2>
+          <p>Masukkan ID Pasien Anda untuk melihat jadwal dan riwayat rekam medis tanpa perlu login.</p>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="publicPatientInput">ID Pasien</label>
+          <div class="login-input-wrapper">
+            <input type="text" id="publicPatientInput" placeholder="Contoh: FSM001" style="text-transform: uppercase;" />
+            <iconify-icon icon="lucide:search" class="input-icon"></iconify-icon>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="publicCekBtn" onclick="handlePublicCheck()" style="height: 44px;">
+          <iconify-icon icon="lucide:arrow-right-circle" style="font-size:18px; margin-right: 8px; vertical-align: middle;"></iconify-icon>
+          Periksa Status Kunjungan
+        </button>
+
+        <div id="publicPatientResult" style="margin-top: 24px; max-height: 280px; overflow-y: auto; padding-right: 4px;"></div>
+
+        <div style="text-align: center; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 16px;">
+          <a href="javascript:void(0)" style="color: var(--teal); font-size: 0.875rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="togglePublicSearch(false)">
+            <iconify-icon icon="lucide:arrow-left" style="font-size: 16px;"></iconify-icon> Kembali ke Login Staf
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     APP LAYOUT
+============================================ -->
+<div id="appLayout">
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <iconify-icon icon="lucide:hospital" style="font-size: 22px; color: var(--white);"></iconify-icon>
+      </div>
+      <div>
+        <h2>Physio Clinic</h2>
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-nav" id="sidebarNav">
+      <li><a class="active" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <iconify-icon icon="lucide:layout-dashboard" style="font-size:20px;flex-shrink:0"></iconify-icon> Dashboard
+      </a></li>
+      <li class="admin-only"><a data-page="pendaftaran" onclick="navigateTo('pendaftaran')">
+        <iconify-icon icon="lucide:user-plus" style="font-size:20px;flex-shrink:0"></iconify-icon> Pendaftaran
+      </a></li>
+      <li class="admin-only"><a data-page="dataPasien" onclick="navigateTo('dataPasien')">
+        <iconify-icon icon="lucide:users" style="font-size:20px;flex-shrink:0"></iconify-icon> Data Pasien
+      </a></li>
+      <li><a data-page="jadwal" onclick="navigateTo('jadwal')">
+        <iconify-icon icon="lucide:calendar" style="font-size:20px;flex-shrink:0"></iconify-icon> Jadwal
+      </a></li>
+      <li><a data-page="rekamMedis" onclick="navigateTo('rekamMedis')">
+        <iconify-icon icon="lucide:folder-heart" style="font-size:20px;flex-shrink:0"></iconify-icon> Rekam Medis
+      </a></li>
+      <li><div class="nav-divider"></div></li>
+      <li><a data-page="terapis" onclick="navigateTo('terapis')">
+        <iconify-icon icon="lucide:activity" style="font-size:20px;flex-shrink:0"></iconify-icon> Terapis
+      </a></li>
+      <li><a data-page="jenisTerapi" onclick="navigateTo('jenisTerapi')">
+        <iconify-icon icon="lucide:heart-handshake" style="font-size:20px;flex-shrink:0"></iconify-icon> Jenis Terapi
+      </a></li>
+      <li class="admin-only"><a data-page="laporan" onclick="navigateTo('laporan')">
+        <iconify-icon icon="lucide:bar-chart-3" style="font-size:20px;flex-shrink:0"></iconify-icon> Laporan
+      </a></li>
+      <li><a data-page="cekPasien" onclick="navigateTo('cekPasien')">
+        <iconify-icon icon="lucide:search" style="font-size:20px;flex-shrink:0"></iconify-icon> Cek Pasien
+      </a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="userAvatar">A</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">Administrator</div>
+          <div class="user-role" id="userRole">admin</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="handleLogout()">
+        <iconify-icon icon="lucide:log-out" style="font-size:16px;vertical-align:middle;margin-right:6px"></iconify-icon>
+        Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">
+          <iconify-icon icon="lucide:menu" style="font-size:24px;vertical-align:middle"></iconify-icon>
+        </button>
+        <div class="topbar-title">
+          <h3 id="pageTitle">Dashboard</h3>
+          <p id="pageSubtitle">Ringkasan aktivitas klinik hari ini</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- ==================== DASHBOARD ==================== -->
+      <div class="page active" id="pageDashboard">
+        <div class="stats-grid" id="dashStats"></div>
+
+        <div class="table-toolbar">
+          <div class="filter-tabs" id="dashFilters">
+            <button class="filter-tab active" onclick="filterDash('semua')">Semua</button>
+            <button class="filter-tab" onclick="filterDash('menunggu')">Menunggu</button>
+            <button class="filter-tab" onclick="filterDash('dalam proses')">Dalam Proses</button>
+            <button class="filter-tab" onclick="filterDash('selesai')">Selesai</button>
+          </div>
+          <div class="search-box">
+            <iconify-icon icon="lucide:search" style="font-size:18px;color:var(--text-muted);position:absolute;left:10px;top:50%;transform:translateY(-50%)"></iconify-icon>
+            <input type="text" id="dashSearch" placeholder="Cari pasien..." oninput="renderDashTable()" />
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pasien</th>
+                  <th>Jenis Terapi</th>
+                  <th>Terapis</th>
+                  <th>Tanggal</th>
+                  <th>Jam</th>
+                  <th>Ruang</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="dashTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PENDAFTARAN ==================== -->
+      <div class="page" id="pagePendaftaran">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <iconify-icon icon="lucide:search"></iconify-icon>
+            <input type="text" id="regSearch" placeholder="Cari pendaftaran..." oninput="renderRegTable()" />
+          </div>
+          <button class="btn btn-primary" onclick="openPanel('pendaftaranPanel')">
+            <span class="material-icons-round" style="font-size:18px">add</span> Tambah Pendaftaran
+          </button>
+        </div>
+
+        <div class="card-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nama Pasien</th>
+                  <th>Jenis Terapi</th>
+                  <th>Terapis</th>
+                  <th>Jadwal</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="regTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== DATA PASIEN ==================== -->
+      <div class="page" id="pageDataPasien">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <iconify-icon icon="lucide:search"></iconify-icon>
+            <input type="text" id="pasienSearch" placeholder="Cari nama atau ID..." oninput="renderPasienTable()" />
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Pasien</th>
+                  <th>Nama</th>
+                  <th>Jenis Kelamin</th>
+                  <th>No. HP</th>
+                  <th>Keluhan</th>
+                  <th>Tgl Daftar</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pasienTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== JADWAL ==================== -->
+      <div class="page" id="pageJadwal">
+        <div class="table-toolbar">
+          <div style="font-size:0.875rem;font-weight:600;color:var(--text-secondary)">Timeline Hari Ini</div>
+          <button class="btn btn-primary" onclick="openPanel('jadwalPanel')">
+            <span class="material-icons-round" style="font-size:18px">add</span> Tambah Jadwal
+          </button>
+        </div>
+
+        <div class="timeline-container" id="jadwalTimeline"></div>
+      </div>
+
+      <!-- ==================== REKAM MEDIS ==================== -->
+      <div class="page" id="pageRekamMedis">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <iconify-icon icon="lucide:search"></iconify-icon>
+            <input type="text" id="rmSearch" placeholder="Cari rekam medis..." oninput="renderRMTable()" />
+          </div>
+          <button class="btn btn-primary" onclick="openPanel('rekamMedisPanel')">
+            <span class="material-icons-round" style="font-size:18px">add</span> Tambah Rekam Medis
+          </button>
+        </div>
+
+        <div class="card-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Rekam</th>
+                  <th>Nama Pasien</th>
+                  <th>Diagnosa</th>
+                  <th>Rekomendasi Terapi</th>
+                  <th>Pemeriksa</th>
+                  <th>Tgl Periksa</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rmTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TERAPIS ==================== -->
+      <div class="page" id="pageTerapis">
+        <div class="table-toolbar">
+          <div style="font-size:0.875rem;font-weight:600;color:var(--text-secondary)">Daftar terapis klinik</div>
+          <button class="btn btn-primary" onclick="openPanel('terapisPanel')">
+            <span class="material-icons-round" style="font-size:18px">add</span> Tambah Terapis
+          </button>
+        </div>
+
+        <div class="card-grid" id="terapisGrid"></div>
+      </div>
+
+      <!-- ==================== JENIS TERAPI ==================== -->
+      <div class="page" id="pageJenisTerapi">
+        <div class="table-toolbar">
+          <div style="font-size:0.875rem;font-weight:600;color:var(--text-secondary)">Katalog jenis terapi</div>
+          <button class="btn btn-primary" onclick="openPanel('jenisTerapiPanel')">
+            <span class="material-icons-round" style="font-size:18px">add</span> Tambah Terapi
+          </button>
+        </div>
+
+        <div class="card-grid" id="jenisTerapiGrid"></div>
+      </div>
+
+      <!-- ==================== LAPORAN ==================== -->
+      <div class="page" id="pageLaporan">
+        <div class="stats-grid" id="reportStats"></div>
+
+        <div class="card-panel">
+          <div class="card-panel-header">
+            <h4>Distribusi Jenis Terapi</h4>
+          </div>
+          <div style="padding:20px;">
+            <div class="bar-chart" id="reportChart"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== CEK PASIEN ==================== -->
+      <div class="page" id="pageCekPasien">
+        <div class="search-patient-box">
+          <input type="text" id="cekPasienInput" placeholder="Masukkan ID Pasien (contoh: FSM001)" />
+          <button class="btn btn-primary" onclick="cekPasien()">
+            <iconify-icon icon="lucide:search" style="font-size:18px; margin-right: 6px; vertical-align: middle;"></iconify-icon> Cek Status
+          </button>
+        </div>
+
+        <div id="cekPasienResult"></div>
+      </div>
+
+    </div><!-- /content-area -->
+  </div><!-- /main-content -->
+
+</div><!-- /appLayout -->
+
+
+<!-- ============================================
+     SLIDE PANELS (Forms)
+============================================ -->
+<div class="panel-overlay" id="panelOverlay" onclick="closeAllPanels()"></div>
+
+<!-- Pendaftaran Panel -->
+<div class="slide-panel" id="pendaftaranPanel">
+  <div class="panel-header">
+    <h3>Tambah Pendaftaran Baru</h3>
+    <button class="panel-close" onclick="closeAllPanels()">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="regNama" placeholder="Nama lengkap pasien" />
+    </div>
+    <div class="form-group">
+      <label>No. KTP/NIK</label>
+      <input type="text" id="regNik" placeholder="Nomor KTP/NIK" />
+    </div>
+    <div class="form-group">
+      <label>Tanggal Lahir</label>
+      <input type="date" id="regTglLahir" />
+    </div>
+    <div class="form-group">
+      <label>Jenis Kelamin</label>
+      <select id="regGender">
+        <option value="">Pilih jenis kelamin</option>
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>No. HP</label>
+      <input type="text" id="regHp" placeholder="Nomor HP" />
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="Email" />
+    </div>
+    <div class="form-group">
+      <label>Jenis Terapi</label>
+      <select id="regTerapi"><option value="">Pilih jenis terapi</option></select>
+    </div>
+    <div class="form-group">
+      <label>Terapis</label>
+      <select id="regTerapist"><option value="">Pilih terapis</option></select>
+    </div>
+    <div class="form-group">
+      <label>Tanggal Kunjungan</label>
+      <input type="date" id="regTglKunjungan" />
+    </div>
+    <div class="form-group">
+      <label>Jam Kunjungan</label>
+      <input type="time" id="regJam" />
+    </div>
+    <div class="form-group">
+      <label>Keluhan / Catatan</label>
+      <textarea id="regKeluhan" placeholder="Keluhan atau catatan awal"></textarea>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="btn btn-secondary" onclick="closeAllPanels()">Batal</button>
+    <button class="btn btn-primary" onclick="simpanPendaftaran()">
+      <span class="material-icons-round" style="font-size:16px">save</span> Simpan
+    </button>
+  </div>
+</div>
+
+<!-- Jadwal Panel -->
+<div class="slide-panel" id="jadwalPanel">
+  <div class="panel-header">
+    <h3>Tambah Jadwal Sesi</h3>
+    <button class="panel-close" onclick="closeAllPanels()">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="form-group">
+      <label>Pasien</label>
+      <select id="jdwPasien"><option value="">Pilih pasien</option></select>
+    </div>
+    <div class="form-group">
+      <label>Jenis Terapi</label>
+      <select id="jdwTerapi"><option value="">Pilih jenis terapi</option></select>
+    </div>
+    <div class="form-group">
+      <label>Terapis</label>
+      <select id="jdwTerapist"><option value="">Pilih terapis</option></select>
+    </div>
+    <div class="form-group">
+      <label>Tanggal</label>
+      <input type="date" id="jdwTanggal" />
+    </div>
+    <div class="form-group">
+      <label>Jam</label>
+      <input type="time" id="jdwJam" />
+    </div>
+    <div class="form-group">
+      <label>Ruang</label>
+      <select id="jdwRuang">
+        <option value="">Pilih ruang</option>
+        <option value="Ruang 1">Ruang 1</option>
+        <option value="Ruang 2">Ruang 2</option>
+        <option value="Ruang 3">Ruang 3</option>
+      </select>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="btn btn-secondary" onclick="closeAllPanels()">Batal</button>
+    <button class="btn btn-primary" onclick="simpanJadwal()">
+      <span class="material-icons-round" style="font-size:16px">save</span> Simpan
+    </button>
+  </div>
+</div>
+
+<!-- Rekam Medis Panel -->
+<div class="slide-panel" id="rekamMedisPanel">
+  <div class="panel-header">
+    <h3>Tambah Rekam Medis</h3>
+    <button class="panel-close" onclick="closeAllPanels()">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="form-group">
+      <label>Pasien</label>
+      <select id="rmPasien"><option value="">Pilih pasien</option></select>
+    </div>
+    <div class="form-group">
+      <label>Diagnosa</label>
+      <input type="text" id="rmDiagnosa" placeholder="Diagnosa" />
+    </div>
+    <div class="form-group">
+      <label>Rekomendasi Terapi</label>
+      <select id="rmTerapi"><option value="">Pilih terapi</option></select>
+    </div>
+    <div class="form-group">
+      <label>Catatan</label>
+      <textarea id="rmCatatan" placeholder="Catatan medis"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Pemeriksa</label>
+      <select id="rmPemeriksa"><option value="">Pilih pemeriksa</option></select>
+    </div>
+    <div class="form-group">
+      <label>Tanggal Periksa</label>
+      <input type="date" id="rmTglPeriksa" />
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="btn btn-secondary" onclick="closeAllPanels()">Batal</button>
+    <button class="btn btn-primary" onclick="simpanRekamMedis()">
+      <span class="material-icons-round" style="font-size:16px">save</span> Simpan
+    </button>
+  </div>
+</div>
+
+<!-- Terapis Panel -->
+<div class="slide-panel" id="terapisPanel">
+  <div class="panel-header">
+    <h3>Tambah Terapis</h3>
+    <button class="panel-close" onclick="closeAllPanels()">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="trNama" placeholder="Nama lengkap terapis" />
+    </div>
+    <div class="form-group">
+      <label>Spesialisasi</label>
+      <input type="text" id="trSpesialisasi" placeholder="Contoh: Muskuloskeletal, Neurologi" />
+    </div>
+    <div class="form-group">
+      <label>Deskripsi</label>
+      <textarea id="trDeskripsi" placeholder="Deskripsi singkat terapis"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Shift Mulai</label>
+      <input type="time" id="trShiftMulai" />
+    </div>
+    <div class="form-group">
+      <label>Shift Selesai</label>
+      <input type="time" id="trShiftSelesai" />
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="btn btn-secondary" onclick="closeAllPanels()">Batal</button>
+    <button class="btn btn-primary" onclick="simpanTerapis()">
+      <span class="material-icons-round" style="font-size:16px">save</span> Simpan
+    </button>
+  </div>
+</div>
+
+<!-- Jenis Terapi Panel -->
+<div class="slide-panel" id="jenisTerapiPanel">
+  <div class="panel-header">
+    <h3>Tambah Jenis Terapi</h3>
+    <button class="panel-close" onclick="closeAllPanels()">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="form-group">
+      <label>Nama Terapi</label>
+      <input type="text" id="jtNama" placeholder="Nama terapi" />
+    </div>
+    <div class="form-group">
+      <label>Deskripsi</label>
+      <textarea id="jtDeskripsi" placeholder="Deskripsi terapi"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Durasi (menit)</label>
+      <input type="number" id="jtDurasi" placeholder="45" min="1" />
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="btn btn-secondary" onclick="closeAllPanels()">Batal</button>
+    <button class="btn btn-primary" onclick="simpanJenisTerapi()">
+      <span class="material-icons-round" style="font-size:16px">save</span> Simpan
+    </button>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="detail-modal-overlay" id="detailModalOverlay">
+  <div class="detail-modal">
+    <div class="modal-header">
+      <h3>Detail Sesi Pasien</h3>
+      <button class="panel-close" onclick="closeDetailModal()">
+        <span class="material-icons-round">close</span>
+      </button>
+    </div>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     JAVASCRIPT
+============================================ -->
+<script>
+  // ========================================================
+  // STATE
+  // ========================================================
+  var currentUser = null;
+  var currentPage = 'dashboard';
+  var dashFilter = 'semua';
+  var confirmCallback = null;
+
+  // Data caches
+  var DATA = {
+    jadwal: [],
+    pasien: [],
+    rekamMedis: [],
+    terapis: [],
+    jenisTerapi: []
+  };
+
+  // Page titles
+  var PAGE_INFO = {
+    dashboard: { title: 'Dashboard', subtitle: 'Ringkasan aktivitas klinik hari ini' },
+    pendaftaran: { title: 'Pendaftaran', subtitle: 'Kelola pendaftaran pasien baru' },
+    dataPasien: { title: 'Data Pasien', subtitle: 'Data lengkap semua pasien terdaftar' },
+    jadwal: { title: 'Jadwal', subtitle: 'Manajemen jadwal sesi terapi' },
+    rekamMedis: { title: 'Rekam Medis', subtitle: 'Arsip data rekam medis pasien' },
+    terapis: { title: 'Terapis', subtitle: 'Daftar terapis klinik' },
+    jenisTerapi: { title: 'Jenis Terapi', subtitle: 'Katalog jenis terapi tersedia' },
+    laporan: { title: 'Laporan', subtitle: 'Analisis data & ringkasan klinik' },
+    cekPasien: { title: 'Cek Pasien', subtitle: 'Cek status dan riwayat pasien' }
+  };
+
+  // ========================================================
+  // UTILITY
+  // ========================================================
+  function showLoading() {
+    document.getElementById('loadingOverlay').classList.add('show');
+  }
+
+  function hideLoading() {
+    document.getElementById('loadingOverlay').classList.remove('show');
+  }
+
+  function showToast(msg, type) {
+    type = type || 'success';
+    var container = document.getElementById('toastContainer');
+    var toast = document.createElement('div');
+    toast.className = 'toast' + (type === 'error' ? ' error' : type === 'warning' ? ' warning' : '');
+    var icon = type === 'error' ? 'error' : type === 'warning' ? 'warning' : 'check_circle';
+    toast.innerHTML = '<span class="material-icons-round" style="font-size:18px;color:inherit">' + icon + '</span>' + msg;
+    container.appendChild(toast);
+    setTimeout(function() {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(40px)';
+      toast.style.transition = '0.3s ease';
+      setTimeout(function() { toast.remove(); }, 300);
+    }, 3000);
+  }
+
+  function formatDate(d) {
+    if (!d) return '-';
+    try {
+      var date = new Date(d);
+      if (isNaN(date.getTime())) return String(d);
+      return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    } catch (e) {
+      return String(d);
+    }
+  }
+
+  function formatTime(t) {
+    if (!t) return '-';
+    var s = String(t);
+    if (s.indexOf(':') !== -1) {
+      var parts = s.split(':');
+      return parts[0] + ':' + parts[1];
+    }
+    return s;
+  }
+
+  function getInitials(name) {
+    if (!name) return '?';
+    var words = String(name).trim().split(/\s+/);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+    return words[0].substring(0, 2).toUpperCase();
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Update topbar date
+  function updateTopbarDate() {
+    var now = new Date();
+    var opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('topbarDate').textContent = now.toLocaleDateString('id-ID', opts);
+  }
+
+  // ========================================================
+  // CONFIRM DIALOG
+  // ========================================================
+  function showConfirm(msg, callback) {
+    document.getElementById('confirmMessage').textContent = msg;
+    confirmCallback = callback;
+    document.getElementById('confirmOverlay').classList.add('open');
+  }
+
+  function closeConfirm() {
+    document.getElementById('confirmOverlay').classList.remove('open');
+    confirmCallback = null;
+  }
+
+  function confirmAction() {
+    if (confirmCallback) confirmCallback();
+    closeConfirm();
+  }
+
+  // ========================================================
+  // LOGIN
+  // ========================================================
+  function handleLogin() {
+    var username = document.getElementById('loginUser').value.trim();
+    var password = document.getElementById('loginPass').value.trim();
+    var errorEl = document.getElementById('loginError');
+
+    if (!username || !password) {
+      errorEl.textContent = 'Harap isi username dan password!';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    errorEl.style.display = 'none';
+    document.getElementById('loginBtn').innerHTML = '<span class="spinner" style="width:16px;height:16px;border-width:2px;vertical-align:middle;margin-right:8px;"></span> Memproses...';
+
+    // Local mockup fallback mode if running outside of Google Apps Script environment
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      console.log('Running in local mock mode');
+      setTimeout(function() {
+        document.getElementById('loginBtn').innerHTML = '<iconify-icon icon="lucide:log-in" style="font-size:18px; margin-right: 8px; vertical-align: middle;"></iconify-icon> Masuk ke Dashboard';
+        if ((username === 'admin' && password === 'admin123') || (username === 'terapis' && password === 'terapis123')) {
+          currentUser = {
+            username: username,
+            role: username === 'admin' ? 'admin' : 'terapis',
+            nama: username === 'admin' ? 'Administrator' : 'Anisah Ainiyah'
+          };
+          
+          // Seed mock data if it's empty
+          // Seed mock data if it's empty
+          if (DATA.pasien.length === 0) {
+            var firstNames = ['Andi', 'Siti', 'Budi', 'Dewi', 'Rudi', 'Rina', 'Joko', 'Maya', 'Hendra', 'Citra', 'Wawan', 'Lina', 'Eko', 'Santi', 'Dedi', 'Yudi', 'Tari', 'Yoga', 'Fajar', 'Guntur'];
+            var lastNames = ['Pratama', 'Nurhaliza', 'Santoso', 'Lestari', 'Hidayat', 'Marlina', 'Susanto', 'Sari', 'Wijaya', 'Maharani', 'Saputra', 'Wulandari', 'Kusuma', 'Fitriani', 'Purnomo', 'Setiawan', 'Indah', 'Prasetyo', 'Nugroho', 'Pamungkas'];
+            var genders = ['Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Laki-laki', 'Laki-laki'];
+            var keluhanList = [
+              'Nyeri punggung bawah setelah mengangkat beban berat.',
+              'Kesulitan menggerakkan lengan kiri pasca stroke ringan.',
+              'Nyeri kronis pada lutut kanan akibat pengapuran sendi.',
+              'Nyeri bahu sebelah kanan (frozen shoulder), sulit digerakkan.',
+              'Pemulihan pasca operasi rekonstruksi ACL lutut kiri.',
+              'Kaku leher sebelah kanan disertai pusing and tegang.',
+              'Kesemutan dan nyeri pada pergelangan tangan (Carpal Tunnel Syndrome).',
+              'Nyeri tumit kaki saat bangun tidur (Plantar Fasciitis).',
+              'Ketegangan otot betis pasca lari maraton.',
+              'Cedera pergelangan kaki (sprain ankle) akibat bermain futsal.',
+              'Nyeri sendi siku (tennis elbow) setelah bermain badminton.',
+              'Kelemahan anggota gerak tubuh sebelah kanan.',
+              'Keterlambatan motorik kasar pada balita usia 2 tahun.',
+              'Sakit pinggang menjalar sampai ke paha dan betis (Ischialgia).',
+              'Ketegangan otot bahu dan belikat karena terlalu lama mengetik.',
+              'Kaku sendi jari-jari tangan di pagi hari.',
+              'Gangguan keseimbangan saat berjalan pada lansia.',
+              'Pasca pelepasan gips pada patah tulang lengan bawah.',
+              'Sesak napas ringan dan dahak sulit keluar (kardiorespirasi).',
+              'Cedera hamstring paha bagian belakang saat sprint.'
+            ];
+            
+            for (var i = 0; i < 20; i++) {
+              var idNum = i + 1;
+              DATA.pasien.push({
+                id: 'FSM' + ('000' + idNum).slice(-3),
+                nama: firstNames[i] + ' ' + lastNames[i],
+                nik: '3273' + Math.floor(100000000000 + Math.random() * 900000000000),
+                tanggalLahir: (1960 + Math.floor(Math.random() * 45)) + '-' + ('00' + (1 + Math.floor(Math.random() * 12))).slice(-2) + '-' + ('00' + (1 + Math.floor(Math.random() * 28))).slice(-2),
+                jenisKelamin: genders[i],
+                noHp: '081' + Math.floor(100000000 + Math.random() * 900000000),
+                email: firstNames[i].toLowerCase() + '.' + lastNames[i].toLowerCase() + '@example.com',
+                keluhan: keluhanList[i],
+                tglDaftar: '2026-06-25',
+                status: 'Aktif'
+              });
+            }
+
+            DATA.terapis = [
+              { id: 'PHY001', nama: 'Anisah Ainiyah', spesialisasi: 'Fisioterapis Utama', deskripsi: 'Fisioterapis berlisensi spesialis muskuloskeletal, neurologi, dan rehabilitasi pasca cedera.', shiftMulai: '08:00', shiftSelesai: '17:00' }
+            ];
+            DATA.jenisTerapi = [
+              { id: 'TRP001', nama: 'Fisioterapi Manual', deskripsi: 'Terapi tangan langsung untuk merelaksasi otot dan sendi.', durasi: '45' },
+              { id: 'TRP002', nama: 'Elektroterapi', deskripsi: 'Terapi stimulasi listrik untuk memicu otot dan meredakan nyeri.', durasi: '30' },
+              { id: 'TRP003', nama: 'Terapi Latihan', deskripsi: 'Latihan terfokus untuk kekuatan otot, kelenturan, dan fungsi motorik.', durasi: '45' }
+            ];
+            
+            var todayStr = new Date().toISOString().slice(0, 10);
+            var yesterdayStr = new Date(new Date().getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+            DATA.jadwal = [
+              { id: 'APT001', idPasien: DATA.pasien[0].id, namaPasien: DATA.pasien[0].nama, jenisTerapi: 'Fisioterapi Manual', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '08:00', ruang: 'Ruang 1', status: 'Menunggu' },
+              { id: 'APT002', idPasien: DATA.pasien[1].id, namaPasien: DATA.pasien[1].nama, jenisTerapi: 'Fisioterapi Manual', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '09:30', ruang: 'Ruang 1', status: 'Dalam Proses' },
+              { id: 'APT003', idPasien: DATA.pasien[2].id, namaPasien: DATA.pasien[2].nama, jenisTerapi: 'Terapi Latihan', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '11:00', ruang: 'Ruang 3', status: 'Selesai' },
+              { id: 'APT004', idPasien: DATA.pasien[3].id, namaPasien: DATA.pasien[3].nama, jenisTerapi: 'Elektroterapi', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '13:00', ruang: 'Ruang 2', status: 'Menunggu' },
+              { id: 'APT005', idPasien: DATA.pasien[4].id, namaPasien: DATA.pasien[4].nama, jenisTerapi: 'Terapi Latihan', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '14:30', ruang: 'Ruang 1', status: 'Selesai' }
+            ];
+            DATA.rekamMedis = [
+              { id: 'MR001', idPasien: DATA.pasien[2].id, namaPasien: DATA.pasien[2].nama, diagnosa: 'Osteoarthritis Genu Dextra (OA Lutut)', rekomendasiTerapi: 'Terapi Latihan', catatan: 'Penguatan otot kuadrisep, kurangi beban aktivitas fisik berlebih.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR002', idPasien: DATA.pasien[4].id, namaPasien: DATA.pasien[4].nama, diagnosa: 'Pasca Rekonstruksi ACL Lutut Kiri', rekomendasiTerapi: 'Terapi Okupasi', catatan: 'Fokus pada fleksibilitas fleksi lutut dan latihan keseimbangan statis.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR003', idPasien: DATA.pasien[6].id, namaPasien: DATA.pasien[6].nama, diagnosa: 'Carpal Tunnel Syndrome Sinistra', rekomendasiTerapi: 'Elektroterapi', catatan: 'Lakukan splinting saat malam, kurangi gerakan fleksi pergelangan tangan.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR004', idPasien: DATA.pasien[7].id, namaPasien: DATA.pasien[7].nama, diagnosa: 'Plantar Fasciitis Bilateral', rekomendasiTerapi: 'Fisioterapi Manual', catatan: 'Peregangan fascia telapak kaki dan pemijatan otot gastrocnemius.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR005', idPasien: DATA.pasien[8].id, namaPasien: DATA.pasien[8].nama, diagnosa: 'Spasm Otot Gastrocnemius Dextra', rekomendasiTerapi: 'Terapi Latihan', catatan: 'Terapi pelepasan ketegangan otot betis, edukasi stretching mandiri.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR006', idPasien: DATA.pasien[10].id, namaPasien: DATA.pasien[10].nama, diagnosa: 'Tennis Elbow Sinistra', rekomendasiTerapi: 'Fisioterapi Manual', catatan: 'Terapi pelepasan ketegangan otot lengan, kurangi aktivitas berlebih.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR007', idPasien: DATA.pasien[12].id, namaPasien: DATA.pasien[12].nama, diagnosa: 'Keterlambatan Motorik Kasar', rekomendasiTerapi: 'Terapi Latihan', catatan: 'Latihan merangkak dan stimulasi keseimbangan statis.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR008', idPasien: DATA.pasien[14].id, namaPasien: DATA.pasien[14].nama, diagnosa: 'Spasm Otot Upper Trapezius Bilateral', rekomendasiTerapi: 'Fisioterapi Manual', catatan: 'Terapi pemijatan dan stretching leher mandiri di rumah.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR009', idPasien: DATA.pasien[16].id, namaPasien: DATA.pasien[16].nama, diagnosa: 'Instabilitas Sendi Ankle Sinistra', rekomendasiTerapi: 'Terapi Latihan', catatan: 'Latihan keseimbangan dinamis dan penguatan ligamen ankle.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+              { id: 'MR010', idPasien: DATA.pasien[18].id, namaPasien: DATA.pasien[18].nama, diagnosa: 'Pneumonia Ringan (Aspek Kardiorespirasi)', rekomendasiTerapi: 'Hidroterapi', catatan: 'Latihan pernapasan dalam, latihan batuk efektif.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' }
+            ];
+          }
+          initApp();
+        } else {
+          errorEl.textContent = 'Username atau password salah! (Local Mode)';
+          errorEl.style.display = 'block';
+        }
+      }, 600);
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        document.getElementById('loginBtn').innerHTML = '<iconify-icon icon="lucide:log-in" style="font-size:18px; margin-right: 8px; vertical-align: middle;"></iconify-icon> Masuk ke Dashboard';
+        if (result.success) {
+          currentUser = result.user;
+          initApp();
+        } else {
+          errorEl.textContent = result.message;
+          errorEl.style.display = 'block';
+        }
+      })
+      .withFailureHandler(function(err) {
+        document.getElementById('loginBtn').innerHTML = '<iconify-icon icon="lucide:log-in" style="font-size:18px; margin-right: 8px; vertical-align: middle;"></iconify-icon> Masuk ke Dashboard';
+        errorEl.textContent = 'Terjadi kesalahan: ' + err.message;
+        errorEl.style.display = 'block';
+      })
+      .login(username, password);
+  }
+
+  // Enter key on login
+  document.getElementById('loginPass').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleLogin();
+  });
+  document.getElementById('loginUser').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleLogin();
+  });
+
+  function handleLogout() {
+    currentUser = null;
+    document.getElementById('appLayout').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+  }
+
+  function togglePasswordVisibility() {
+    var passInput = document.getElementById('loginPass');
+    var toggleIcon = document.querySelector('.password-toggle');
+    if (passInput.type === 'password') {
+      passInput.type = 'text';
+      toggleIcon.setAttribute('icon', 'lucide:eye');
+    } else {
+      passInput.type = 'password';
+      toggleIcon.setAttribute('icon', 'lucide:eye-off');
+    }
+  }
+
+  function togglePublicSearch(show) {
+    var loginForm = document.getElementById('loginFormFields');
+    var publicForm = document.getElementById('publicSearchFields');
+    var resultEl = document.getElementById('publicPatientResult');
+    var inputEl = document.getElementById('publicPatientInput');
+    
+    resultEl.innerHTML = '';
+    inputEl.value = '';
+    
+    if (show) {
+      loginForm.style.display = 'none';
+      publicForm.style.display = 'block';
+    } else {
+      loginForm.style.display = 'block';
+      publicForm.style.display = 'none';
+    }
+  }
+
+  function handlePublicCheck() {
+    var patientId = document.getElementById('publicPatientInput').value.trim().toUpperCase();
+    var resultEl = document.getElementById('publicPatientResult');
+    var btn = document.getElementById('publicCekBtn');
+
+    if (!patientId) {
+      showToast('Masukkan ID pasien!', 'warning');
+      return;
+    }
+
+    resultEl.innerHTML = '<div style="text-align:center;padding:20px;"><span class="spinner" style="width:20px;height:20px;border-width:2.5px;"></span><p style="font-size:0.75rem;color:var(--text-secondary);margin-top:8px;">Mencari data pasien...</p></div>';
+    btn.disabled = true;
+
+    // Helper to render HTML result
+    function renderResult(r) {
+      btn.disabled = false;
+      if (!r.success) {
+        resultEl.innerHTML = '<div class="empty-state" style="padding:20px 0;"><iconify-icon icon="lucide:user-x" style="font-size:36px;color:var(--red);"></iconify-icon><p style="font-size:0.813rem;margin-top:8px;">' + escapeHtml(r.message) + '</p></div>';
+        return;
+      }
+
+      var p = r.patient;
+      
+      var html = '<div style="background:#F8FAFC;border-radius:var(--radius-sm);padding:14px;border:1px solid var(--border);margin-bottom:12px;">' +
+        '<div style="font-weight:700;color:var(--navy);font-size:0.875rem;margin-bottom:4px;">' + escapeHtml(p.nama) + '</div>' +
+        '<div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:8px;">ID: <strong>' + escapeHtml(p.id) + '</strong> | Status: <span class="badge badge-aktif" style="padding:2px 6px;">' + escapeHtml(p.status) + '</span></div>' +
+        '<div style="font-size:0.75rem;color:var(--text-secondary);"><strong style="color:var(--navy);">Keluhan:</strong> ' + escapeHtml(p.keluhan) + '</div>' +
+      '</div>';
+
+      // Jadwal list
+      if (r.jadwal && r.jadwal.length > 0) {
+        html += '<div style="margin-bottom:12px;"><div style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">Jadwal Terapi Terdekat</div>';
+        // Sort by date/time
+        r.jadwal.sort(function(a,b) { return String(b.tanggal + ' ' + b.jam).localeCompare(String(a.tanggal + ' ' + a.jam)); });
+        var nextJdw = r.jadwal[0];
+        var badgeClass = String(nextJdw.status).toLowerCase() === 'selesai' ? 'badge-selesai' : String(nextJdw.status).toLowerCase() === 'dalam proses' ? 'badge-proses' : 'badge-menunggu';
+        
+        html += '<div style="background:var(--white);border-radius:var(--radius-sm);padding:10px 12px;border:1px solid var(--border);font-size:0.75rem;display:flex;justify-content:space-between;align-items:center;">' +
+          '<div>' +
+            '<div style="font-weight:600;color:var(--navy);">' + escapeHtml(nextJdw.jenisTerapi) + '</div>' +
+            '<div style="color:var(--text-secondary);margin-top:2px;">Terapis: ' + escapeHtml(nextJdw.terapis) + '</div>' +
+            '<div style="color:var(--text-muted);font-size:0.688rem;margin-top:4px;display:flex;align-items:center;gap:4px;"><iconify-icon icon="lucide:clock" style="font-size:12px;"></iconify-icon> ' + formatDate(nextJdw.tanggal) + ' ' + formatTime(nextJdw.jam) + ' (' + escapeHtml(nextJdw.ruang) + ')</div>' +
+          '</div>' +
+          '<span class="badge ' + badgeClass + '">' + escapeHtml(nextJdw.status) + '</span>' +
+        '</div></div>';
+      } else {
+        html += '<div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:12px;">Belum ada jadwal sesi terapi terdaftar.</div>';
+      }
+
+      // Rekam Medis
+      if (r.rekamMedis && r.rekamMedis.length > 0) {
+        html += '<div><div style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">Riwayat Rekam Medis</div>';
+        var latestRm = r.rekamMedis[r.rekamMedis.length - 1];
+        html += '<div style="background:var(--white);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--border);font-size:0.75rem;">' +
+          '<div style="font-weight:600;color:var(--navy);margin-bottom:4px;">Diagnosa: ' + escapeHtml(latestRm.diagnosa) + '</div>' +
+          '<div style="color:var(--text-secondary);margin-bottom:4px;"><strong style="color:var(--navy);">Rekomendasi:</strong> ' + escapeHtml(latestRm.rekomendasiTerapi) + '</div>' +
+          '<div style="color:var(--text-muted);font-size:0.688rem;display:flex;align-items:center;gap:4px;"><iconify-icon icon="lucide:user-check" style="font-size:12px;"></iconify-icon> Pemeriksa: ' + escapeHtml(latestRm.pemeriksa) + ' | ' + formatDate(latestRm.tglPeriksa) + '</div>' +
+        '</div></div>';
+      }
+
+      resultEl.innerHTML = html;
+    }
+
+    // Local mockup fallback
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      console.log('Running patient checker in local mock mode');
+      if (DATA.pasien.length === 0) {
+        var firstNames = ['Andi', 'Siti', 'Budi', 'Dewi', 'Rudi', 'Rina', 'Joko', 'Maya', 'Hendra', 'Citra', 'Wawan', 'Lina', 'Eko', 'Santi', 'Dedi', 'Yudi', 'Tari', 'Yoga', 'Fajar', 'Guntur'];
+        var lastNames = ['Pratama', 'Nurhaliza', 'Santoso', 'Lestari', 'Hidayat', 'Marlina', 'Susanto', 'Sari', 'Wijaya', 'Maharani', 'Saputra', 'Wulandari', 'Kusuma', 'Fitriani', 'Purnomo', 'Setiawan', 'Indah', 'Prasetyo', 'Nugroho', 'Pamungkas'];
+        var genders = ['Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Laki-laki', 'Perempuan', 'Laki-laki', 'Laki-laki', 'Laki-laki'];
+        var keluhanList = [
+          'Nyeri punggung bawah setelah mengangkat beban berat.',
+          'Kesulitan menggerakkan lengan kiri pasca stroke ringan.',
+          'Nyeri kronis pada lutut kanan akibat pengapuran sendi.',
+          'Nyeri bahu sebelah kanan (frozen shoulder), sulit digerakkan.',
+          'Pemulihan pasca operasi rekonstruksi ACL lutut kiri.',
+          'Kaku leher sebelah kanan disertai pusing and tegang.',
+          'Kesemutan dan nyeri pada pergelangan tangan (Carpal Tunnel Syndrome).',
+          'Nyeri tumit kaki saat bangun tidur (Plantar Fasciitis).',
+          'Ketegangan otot betis pasca lari maraton.',
+          'Cedera pergelangan kaki (sprain ankle) akibat bermain futsal.',
+          'Nyeri sendi siku (tennis elbow) setelah bermain badminton.',
+          'Kelemahan anggota gerak tubuh sebelah kanan.',
+          'Keterlambatan motorik kasar pada balita usia 2 tahun.',
+          'Sakit pinggang menjalar sampai ke paha and betis (Ischialgia).',
+          'Ketegangan otot bahu dan belikat karena terlalu lama mengetik.',
+          'Kaku sendi jari-jari tangan di pagi hari.',
+          'Gangguan keseimbangan saat berjalan pada lansia.',
+          'Pasca pelepasan gips pada patah tulang lengan bawah.',
+          'Sesak napas ringan dan dahak sulit keluar (kardiorespirasi).',
+          'Cedera hamstring paha bagian belakang saat sprint.'
+        ];
+        
+        for (var i = 0; i < 20; i++) {
+          var idNum = i + 1;
+          DATA.pasien.push({
+            id: 'FSM' + ('000' + idNum).slice(-3),
+            nama: firstNames[i] + ' ' + lastNames[i],
+            nik: '3273' + Math.floor(100000000000 + Math.random() * 900000000000),
+            tanggalLahir: (1960 + Math.floor(Math.random() * 45)) + '-' + ('00' + (1 + Math.floor(Math.random() * 12))).slice(-2) + '-' + ('00' + (1 + Math.floor(Math.random() * 28))).slice(-2),
+            jenisKelamin: genders[i],
+            noHp: '081' + Math.floor(100000000 + Math.random() * 900000000),
+            email: firstNames[i].toLowerCase() + '.' + lastNames[i].toLowerCase() + '@example.com',
+            keluhan: keluhanList[i],
+            tglDaftar: '2026-06-25',
+            status: 'Aktif'
+          });
+        }
+
+        var todayStr = new Date().toISOString().slice(0, 10);
+        var yesterdayStr = new Date(new Date().getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+        DATA.jadwal = [
+          { id: 'APT001', idPasien: DATA.pasien[0].id, namaPasien: DATA.pasien[0].nama, jenisTerapi: 'Fisioterapi Manual', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '08:00', ruang: 'Ruang 1', status: 'Menunggu' },
+          { id: 'APT002', idPasien: DATA.pasien[1].id, namaPasien: DATA.pasien[1].nama, jenisTerapi: 'Fisioterapi Manual', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '09:30', ruang: 'Ruang 1', status: 'Dalam Proses' },
+          { id: 'APT003', idPasien: DATA.pasien[2].id, namaPasien: DATA.pasien[2].nama, jenisTerapi: 'Terapi Latihan', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '11:00', ruang: 'Ruang 3', status: 'Selesai' },
+          { id: 'APT004', idPasien: DATA.pasien[3].id, namaPasien: DATA.pasien[3].nama, jenisTerapi: 'Elektroterapi', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '13:00', ruang: 'Ruang 2', status: 'Menunggu' },
+          { id: 'APT005', idPasien: DATA.pasien[4].id, namaPasien: DATA.pasien[4].nama, jenisTerapi: 'Terapi Latihan', terapis: 'Anisah Ainiyah', tanggal: todayStr, jam: '14:30', ruang: 'Ruang 1', status: 'Selesai' }
+        ];
+        DATA.rekamMedis = [
+          { id: 'MR001', idPasien: DATA.pasien[2].id, namaPasien: DATA.pasien[2].nama, diagnosa: 'Osteoarthritis Genu Dextra (OA Lutut)', rekomendasiTerapi: 'Terapi Latihan', catatan: 'Penguatan otot kuadrisep, kurangi beban aktivitas fisik berlebih.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR002', idPasien: DATA.pasien[4].id, namaPasien: DATA.pasien[4].nama, diagnosa: 'Pasca Rekonstruksi ACL Lutut Kiri', rekomendasiTerapi: 'Terapi Okupasi', catatan: 'Fokus pada fleksibilitas fleksi lutut dan latihan keseimbangan statis.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR003', idPasien: DATA.pasien[6].id, namaPasien: DATA.pasien[6].nama, diagnosa: 'Carpal Tunnel Syndrome Sinistra', rekomendasiTerapi: 'Elektroterapi', catatan: 'Lakukan splinting saat malam, kurangi gerakan fleksi pergelangan tangan.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR004', idPasien: DATA.pasien[7].id, namaPasien: DATA.pasien[7].nama, diagnosa: 'Plantar Fasciitis Bilateral', rekomendasiTerapi: 'Fisioterapi Manual', catatan: 'Peregangan fascia telapak kaki dan pemijatan otot gastrocnemius.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR005', idPasien: DATA.pasien[8].id, namaPasien: DATA.pasien[8].nama, diagnosa: 'Spasm Otot Gastrocnemius Dextra', rekomendasiTerapi: 'Terapi Latihan', catatan: 'Terapi pelepasan ketegangan otot betis, edukasi stretching mandiri.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR006', idPasien: DATA.pasien[10].id, namaPasien: DATA.pasien[10].nama, diagnosa: 'Tennis Elbow Sinistra', rekomendasiTerapi: 'Fisioterapi Manual', catatan: 'Terapi pelepasan ketegangan otot lengan, kurangi aktivitas berlebih.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR007', idPasien: DATA.pasien[12].id, namaPasien: DATA.pasien[12].nama, diagnosa: 'Keterlambatan Motorik Kasar', rekomendasiTerapi: 'Terapi Latihan', catatan: 'Latihan merangkak dan stimulasi keseimbangan statis.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR008', idPasien: DATA.pasien[14].id, namaPasien: DATA.pasien[14].nama, diagnosa: 'Spasm Otot Upper Trapezius Bilateral', rekomendasiTerapi: 'Fisioterapi Manual', catatan: 'Terapi pemijatan dan stretching leher mandiri di rumah.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR009', idPasien: DATA.pasien[16].id, namaPasien: DATA.pasien[16].nama, diagnosa: 'Instabilitas Sendi Ankle Sinistra', rekomendasiTerapi: 'Terapi Latihan', catatan: 'Latihan keseimbangan dinamis dan penguatan ligamen ankle.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' },
+          { id: 'MR010', idPasien: DATA.pasien[18].id, namaPasien: DATA.pasien[18].nama, diagnosa: 'Pneumonia Ringan (Aspek Kardiorespirasi)', rekomendasiTerapi: 'Hidroterapi', catatan: 'Latihan pernapasan dalam, latihan batuk efektif.', pemeriksa: 'Anisah Ainiyah', tglPeriksa: yesterdayStr, status: 'Aktif' }
+        ];
+      }
+
+      setTimeout(function() {
+        var patient = DATA.pasien.find(function(p) { return String(p.id).toUpperCase() === patientId; });
+        if (!patient) {
+          renderResult({ success: false, message: 'Pasien dengan ID "' + patientId + '" tidak ditemukan!' });
+          return;
+        }
+
+        var jadwalList = DATA.jadwal.filter(function(j) { return String(j.idPasien) === String(patient.id); });
+        var rekamList = DATA.rekamMedis.filter(function(rm) { return String(rm.idPasien) === String(patient.id); });
+
+        renderResult({
+          success: true,
+          patient: patient,
+          jadwal: jadwalList,
+          rekamMedis: rekamList
+        });
+      }, 500);
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(renderResult)
+      .withFailureHandler(function(err) {
+        btn.disabled = false;
+        resultEl.innerHTML = '<div class="empty-state" style="padding:20px 0;"><iconify-icon icon="lucide:alert-circle" style="font-size:36px;color:var(--red);"></iconify-icon><p style="font-size:0.813rem;margin-top:8px;">Terjadi kesalahan: ' + escapeHtml(err.message) + '</p></div>';
+      })
+      .getPatientById(patientId);
+  }
+
+  // Handle enter key on public patient search input
+  document.getElementById('publicPatientInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handlePublicCheck();
+  });
+
+  // ========================================================
+  // INIT APP
+  // ========================================================
+  function initApp() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('appLayout').style.display = 'block';
+
+    // Set user info
+    document.getElementById('userName').textContent = currentUser.nama;
+    document.getElementById('userRole').textContent = currentUser.role;
+    document.getElementById('userAvatar').textContent = getInitials(currentUser.nama);
+
+    // Role-based nav
+    var adminItems = document.querySelectorAll('.admin-only');
+    adminItems.forEach(function(el) {
+      el.style.display = currentUser.role === 'admin' ? 'block' : 'none';
+    });
+
+    updateTopbarDate();
+    navigateTo('dashboard');
+    loadAllData();
+  }
+
+  // ========================================================
+  // LOAD ALL DATA
+  // ========================================================
+  function loadAllData() {
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      console.log('Local mockup mode: skipping server data load');
+      refreshCurrentPage();
+      return;
+    }
+
+    showLoading();
+    var loaded = 0;
+    var total = 5;
+
+    function checkDone() {
+      loaded++;
+      if (loaded >= total) {
+        hideLoading();
+        refreshCurrentPage();
+      }
+    }
+
+    // Load Pasien
+    google.script.run.withSuccessHandler(function(r) {
+      if (r.success) DATA.pasien = r.rows;
+      checkDone();
+    }).withFailureHandler(function() { checkDone(); }).getData('Pasien');
+
+    // Load Jadwal
+    google.script.run.withSuccessHandler(function(r) {
+      if (r.success) DATA.jadwal = r.rows;
+      checkDone();
+    }).withFailureHandler(function() { checkDone(); }).getData('Jadwal');
+
+    // Load RekamMedis
+    google.script.run.withSuccessHandler(function(r) {
+      if (r.success) DATA.rekamMedis = r.rows;
+      checkDone();
+    }).withFailureHandler(function() { checkDone(); }).getData('RekamMedis');
+
+    // Load Terapis
+    google.script.run.withSuccessHandler(function(r) {
+      if (r.success) DATA.terapis = r.rows;
+      checkDone();
+    }).withFailureHandler(function() { checkDone(); }).getData('Terapis');
+
+    // Load JenisTerapi
+    google.script.run.withSuccessHandler(function(r) {
+      if (r.success) DATA.jenisTerapi = r.rows;
+      checkDone();
+    }).withFailureHandler(function() { checkDone(); }).getData('JenisTerapi');
+  }
+
+  // ========================================================
+  // NAVIGATION
+  // ========================================================
+  function navigateTo(page) {
+    currentPage = page;
+
+    // Update active nav
+    document.querySelectorAll('.sidebar-nav a').forEach(function(a) {
+      a.classList.toggle('active', a.getAttribute('data-page') === page);
+    });
+
+    // Show page
+    document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+    var pageMap = {
+      dashboard: 'pageDashboard',
+      pendaftaran: 'pagePendaftaran',
+      dataPasien: 'pageDataPasien',
+      jadwal: 'pageJadwal',
+      rekamMedis: 'pageRekamMedis',
+      terapis: 'pageTerapis',
+      jenisTerapi: 'pageJenisTerapi',
+      laporan: 'pageLaporan',
+      cekPasien: 'pageCekPasien'
+    };
+
+    var el = document.getElementById(pageMap[page]);
+    if (el) el.classList.add('active');
+
+    // Update topbar
+    var info = PAGE_INFO[page] || {};
+    document.getElementById('pageTitle').textContent = info.title || page;
+    document.getElementById('pageSubtitle').textContent = info.subtitle || '';
+
+    // Close sidebar on mobile
+    if (window.innerWidth <= 768) {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('show');
+    }
+
+    refreshCurrentPage();
+  }
+
+  function refreshCurrentPage() {
+    switch (currentPage) {
+      case 'dashboard': renderDashboard(); break;
+      case 'pendaftaran': renderRegTable(); break;
+      case 'dataPasien': renderPasienTable(); break;
+      case 'jadwal': renderJadwalTimeline(); break;
+      case 'rekamMedis': renderRMTable(); break;
+      case 'terapis': renderTerapisGrid(); break;
+      case 'jenisTerapi': renderJenisTerapiGrid(); break;
+      case 'laporan': renderLaporan(); break;
+    }
+  }
+
+  // Toggle sidebar (mobile)
+  function toggleSidebar() {
+    var sidebar = document.getElementById('sidebar');
+    var overlay = document.getElementById('sidebarOverlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  }
+
+  // ========================================================
+  // DASHBOARD
+  // ========================================================
+  function renderDashboard() {
+    // Stats
+    var jadwal = getFilteredJadwal();
+    var totalPasien = DATA.pasien.length;
+    var today = new Date().toISOString().slice(0, 10);
+    var sesiHariIni = 0, menunggu = 0, selesai = 0;
+
+    DATA.jadwal.forEach(function(j) {
+      var tgl = j.tanggal instanceof Date ? j.tanggal.toISOString().slice(0, 10) : String(j.tanggal).slice(0, 10);
+      if (tgl === today) sesiHariIni++;
+      var st = String(j.status).toLowerCase();
+      if (st === 'menunggu') menunggu++;
+      if (st === 'selesai') selesai++;
+    });
+
+    document.getElementById('dashStats').innerHTML =
+      '<div class="stat-card"><div class="stat-label">Total Pasien Terdaftar</div><div class="stat-value">' + totalPasien + '</div></div>' +
+      '<div class="stat-card orange"><div class="stat-label">Sesi Hari Ini</div><div class="stat-value">' + sesiHariIni + '</div></div>' +
+      '<div class="stat-card red"><div class="stat-label">Menunggu Antrian</div><div class="stat-value">' + menunggu + '</div></div>' +
+      '<div class="stat-card green"><div class="stat-label">Sesi Selesai</div><div class="stat-value">' + selesai + '</div></div>';
+
+    renderDashTable();
+  }
+
+  function getFilteredJadwal() {
+    var jadwal = DATA.jadwal;
+
+    // Role filter
+    if (currentUser && currentUser.role === 'terapis') {
+      jadwal = jadwal.filter(function(j) {
+        return String(j.terapis) === String(currentUser.nama);
+      });
+    }
+
+    return jadwal;
+  }
+
+  function filterDash(filter) {
+    dashFilter = filter;
+    document.querySelectorAll('#dashFilters .filter-tab').forEach(function(b) {
+      b.classList.toggle('active', b.textContent.toLowerCase().trim() === filter);
+    });
+    renderDashTable();
+  }
+
+  function renderDashTable() {
+    var jadwal = getFilteredJadwal();
+    var search = (document.getElementById('dashSearch').value || '').toLowerCase();
+
+    // Apply filter
+    if (dashFilter !== 'semua') {
+      jadwal = jadwal.filter(function(j) {
+        return String(j.status).toLowerCase() === dashFilter;
+      });
+    }
+
+    // Apply search
+    if (search) {
+      jadwal = jadwal.filter(function(j) {
+        return String(j.namaPasien).toLowerCase().indexOf(search) !== -1 ||
+               String(j.idPasien).toLowerCase().indexOf(search) !== -1;
+      });
+    }
+
+    var tbody = document.getElementById('dashTableBody');
+    if (jadwal.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><span class="material-icons-round">event_busy</span><p>Tidak ada data sesi ditemukan</p></div></td></tr>';
+      return;
+    }
+
+    var html = '';
+    jadwal.forEach(function(j) {
+      var statusClass = 'badge-menunggu';
+      var st = String(j.status).toLowerCase();
+      if (st === 'dalam proses') statusClass = 'badge-proses';
+      else if (st === 'selesai') statusClass = 'badge-selesai';
+
+      html += '<tr>' +
+        '<td data-label="Pasien"><div class="td-name">' + escapeHtml(j.namaPasien) + '</div><div class="td-sub">' + escapeHtml(j.idPasien) + '</div></td>' +
+        '<td data-label="Jenis Terapi">' + escapeHtml(j.jenisTerapi) + '</td>' +
+        '<td data-label="Terapis">' + escapeHtml(j.terapis) + '</td>' +
+        '<td data-label="Tanggal">' + formatDate(j.tanggal) + '</td>' +
+        '<td data-label="Jam">' + formatTime(j.jam) + '</td>' +
+        '<td data-label="Ruang">' + escapeHtml(j.ruang) + '</td>' +
+        '<td data-label="Status"><select class="status-select" onchange="updateJadwalStatus(\'' + escapeHtml(j.id) + '\', this.value)">' +
+          '<option value="Menunggu"' + (st === 'menunggu' ? ' selected' : '') + '>Menunggu</option>' +
+          '<option value="Dalam Proses"' + (st === 'dalam proses' ? ' selected' : '') + '>Dalam Proses</option>' +
+          '<option value="Selesai"' + (st === 'selesai' ? ' selected' : '') + '>Selesai</option>' +
+        '</select></td>' +
+        '<td data-label="Aksi"><button class="btn btn-sm btn-secondary" onclick="showDetail(\'' + escapeHtml(j.id) + '\')">Detail</button></td>' +
+      '</tr>';
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function updateJadwalStatus(id, newStatus) {
+    showLoading();
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setTimeout(function() {
+        hideLoading();
+        DATA.jadwal.forEach(function(j) {
+          if (String(j.id) === String(id)) j.status = newStatus;
+        });
+        showToast('Status berhasil diperbarui (Local Mode)');
+        renderDashboard();
+      }, 300);
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        hideLoading();
+        if (r.success) {
+          // Update local cache
+          DATA.jadwal.forEach(function(j) {
+            if (String(j.id) === String(id)) j.status = newStatus;
+          });
+          showToast('Status berhasil diperbarui');
+          renderDashboard();
+        } else {
+          showToast(r.message, 'error');
+        }
+      })
+      .withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+      .updateStatus('Jadwal', id, newStatus);
+  }
+
+  function showDetail(jadwalId) {
+    var j = DATA.jadwal.find(function(x) { return String(x.id) === String(jadwalId); });
+    if (!j) return;
+
+    var html =
+      '<div class="detail-row"><div class="detail-label">ID Jadwal</div><div class="detail-value">' + escapeHtml(j.id) + '</div></div>' +
+      '<div class="detail-row"><div class="detail-label">ID Pasien</div><div class="detail-value">' + escapeHtml(j.idPasien) + '</div></div>' +
+      '<div class="detail-row"><div class="detail-label">Nama Pasien</div><div class="detail-value">' + escapeHtml(j.namaPasien) + '</div></div>' +
+      '<div class="detail-row"><div class="detail-label">Jenis Terapi</div><div class="detail-value">' + escapeHtml(j.jenisTerapi) + '</div></div>' +
+      '<div class="detail-row"><div class="detail-label">Terapis</div><div class="detail-value">' + escapeHtml(j.terapis) + '</div></div>' +
+      '<div class="detail-row"><div class="detail-label">Tanggal</div><div class="detail-value">' + formatDate(j.tanggal) + '</div></div>' +
+      '<div class="detail-row"><div class="detail-label">Jam</div><div class="detail-value">' + formatTime(j.jam) + '</div></div>' +
+      '<div class="detail-row"><div class="detail-label">Ruang</div><div class="detail-value">' + escapeHtml(j.ruang) + '</div></div>' +
+      '<div class="detail-row"><div class="detail-label">Status</div><div class="detail-value"><span class="badge ' +
+        (String(j.status).toLowerCase() === 'selesai' ? 'badge-selesai' : String(j.status).toLowerCase() === 'dalam proses' ? 'badge-proses' : 'badge-menunggu') +
+      '">' + escapeHtml(j.status) + '</span></div></div>';
+
+    document.getElementById('detailModalBody').innerHTML = html;
+    document.getElementById('detailModalOverlay').classList.add('open');
+  }
+
+  function closeDetailModal() {
+    document.getElementById('detailModalOverlay').classList.remove('open');
+  }
+
+  // ========================================================
+  // PENDAFTARAN
+  // ========================================================
+  function renderRegTable() {
+    var jadwal = DATA.jadwal.slice();
+    var search = (document.getElementById('regSearch').value || '').toLowerCase();
+
+    if (search) {
+      jadwal = jadwal.filter(function(j) {
+        return String(j.namaPasien).toLowerCase().indexOf(search) !== -1 ||
+               String(j.id).toLowerCase().indexOf(search) !== -1;
+      });
+    }
+
+    var tbody = document.getElementById('regTableBody');
+    if (jadwal.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><span class="material-icons-round">person_add</span><p>Belum ada pendaftaran</p></div></td></tr>';
+      return;
+    }
+
+    var html = '';
+    jadwal.forEach(function(j) {
+      var statusClass = 'badge-menunggu';
+      var st = String(j.status).toLowerCase();
+      if (st === 'dalam proses') statusClass = 'badge-proses';
+      else if (st === 'selesai') statusClass = 'badge-selesai';
+
+      html += '<tr>' +
+        '<td data-label="ID">' + escapeHtml(j.id) + '</td>' +
+        '<td data-label="Nama Pasien"><span class="td-name">' + escapeHtml(j.namaPasien) + '</span></td>' +
+        '<td data-label="Jenis Terapi">' + escapeHtml(j.jenisTerapi) + '</td>' +
+        '<td data-label="Terapis">' + escapeHtml(j.terapis) + '</td>' +
+        '<td data-label="Jadwal">' + formatDate(j.tanggal) + ' ' + formatTime(j.jam) + '</td>' +
+        '<td data-label="Status"><select class="status-select" onchange="updateJadwalStatus(\'' + escapeHtml(j.id) + '\', this.value)">' +
+          '<option value="Menunggu"' + (st === 'menunggu' ? ' selected' : '') + '>Menunggu</option>' +
+          '<option value="Dalam Proses"' + (st === 'dalam proses' ? ' selected' : '') + '>Dalam Proses</option>' +
+          '<option value="Selesai"' + (st === 'selesai' ? ' selected' : '') + '>Selesai</option>' +
+        '</select></td>' +
+        '<td data-label="Aksi">' +
+          '<button class="btn-icon btn-secondary" title="Edit" onclick="editPendaftaran(\'' + escapeHtml(j.id) + '\')" style="border:1px solid var(--border);background:var(--white);cursor:pointer;border-radius:var(--radius-sm);margin-right:4px">' +
+            '<span class="material-icons-round" style="font-size:16px;color:var(--text-secondary)">edit</span>' +
+          '</button>' +
+          '<button class="btn-icon" title="Hapus" onclick="hapusPendaftaran(\'' + escapeHtml(j.id) + '\')" style="border:1px solid var(--red-light);background:var(--red-light);cursor:pointer;border-radius:var(--radius-sm)">' +
+            '<span class="material-icons-round" style="font-size:16px;color:var(--red)">delete</span>' +
+          '</button>' +
+        '</td>' +
+      '</tr>';
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function simpanPendaftaran() {
+    var nama = document.getElementById('regNama').value.trim();
+    var nik = document.getElementById('regNik').value.trim();
+    var tglLahir = document.getElementById('regTglLahir').value;
+    var gender = document.getElementById('regGender').value;
+    var hp = document.getElementById('regHp').value.trim();
+    var email = document.getElementById('regEmail').value.trim();
+    var terapi = document.getElementById('regTerapi').value;
+    var terapist = document.getElementById('regTerapist').value;
+    var tglKunjungan = document.getElementById('regTglKunjungan').value;
+    var jam = document.getElementById('regJam').value;
+    var keluhan = document.getElementById('regKeluhan').value.trim();
+
+    if (!nama || !gender || !terapi || !terapist || !tglKunjungan || !jam) {
+      showToast('Harap lengkapi semua field wajib!', 'warning');
+      return;
+    }
+
+    showLoading();
+
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setTimeout(function() {
+        hideLoading();
+        var mockPasienId = 'FSM' + ('000' + (DATA.pasien.length + 1)).slice(-3);
+        var mockJadwalId = 'APT' + ('000' + (DATA.jadwal.length + 1)).slice(-3);
+        
+        var pasienData = {
+          id: mockPasienId,
+          nama: nama,
+          nik: nik,
+          tanggalLahir: tglLahir,
+          jenisKelamin: gender,
+          noHp: hp,
+          email: email,
+          keluhan: keluhan,
+          tglDaftar: new Date().toISOString().slice(0, 10),
+          status: 'Aktif'
+        };
+
+        var jadwalData = {
+          id: mockJadwalId,
+          idPasien: mockPasienId,
+          namaPasien: nama,
+          jenisTerapi: terapi,
+          terapis: terapist,
+          tanggal: tglKunjungan,
+          jam: jam,
+          ruang: 'Ruang 1',
+          status: 'Menunggu'
+        };
+
+        DATA.pasien.push(pasienData);
+        DATA.jadwal.push(jadwalData);
+        showToast('Pendaftaran berhasil disimpan (Local Mode)');
+        closeAllPanels();
+        clearRegForm();
+        refreshCurrentPage();
+      }, 500);
+      return;
+    }
+
+    // First create patient
+    google.script.run.withSuccessHandler(function(pasienId) {
+      var pasienData = {
+        id: pasienId,
+        nama: nama,
+        nik: nik,
+        tanggalLahir: tglLahir,
+        jenisKelamin: gender,
+        noHp: hp,
+        email: email,
+        keluhan: keluhan,
+        tglDaftar: new Date().toISOString().slice(0, 10),
+        status: 'Aktif'
+      };
+
+      google.script.run.withSuccessHandler(function(r1) {
+        if (r1.success) {
+          DATA.pasien.push(pasienData);
+
+          // Then create jadwal
+          google.script.run.withSuccessHandler(function(jadwalId) {
+            var jadwalData = {
+              id: jadwalId,
+              idPasien: pasienId,
+              namaPasien: nama,
+              jenisTerapi: terapi,
+              terapis: terapist,
+              tanggal: tglKunjungan,
+              jam: jam,
+              ruang: 'Ruang 1',
+              status: 'Menunggu'
+            };
+
+            google.script.run.withSuccessHandler(function(r2) {
+              hideLoading();
+              if (r2.success) {
+                DATA.jadwal.push(jadwalData);
+                showToast('Pendaftaran berhasil disimpan!');
+                closeAllPanels();
+                clearRegForm();
+                refreshCurrentPage();
+              } else {
+                showToast(r2.message, 'error');
+              }
+            }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+            .addData('Jadwal', jadwalData);
+
+          }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+          .getNextId('Jadwal', 'APT');
+        } else {
+          hideLoading();
+          showToast(r1.message, 'error');
+        }
+      }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+      .addData('Pasien', pasienData);
+
+    }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+    .getNextId('Pasien', 'FSM');
+  }
+
+  function clearRegForm() {
+    ['regNama','regNik','regTglLahir','regGender','regHp','regEmail','regTerapi','regTerapist','regTglKunjungan','regJam','regKeluhan']
+      .forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.value = el.tagName === 'SELECT' ? '' : '';
+      });
+  }
+
+  function editPendaftaran(id) {
+    showToast('Fitur edit dalam pengembangan', 'warning');
+  }
+
+  function hapusPendaftaran(id) {
+    showConfirm('Apakah Anda yakin ingin menghapus pendaftaran ini?', function() {
+      showLoading();
+      if (typeof google === 'undefined' || !google.script || !google.script.run) {
+        setTimeout(function() {
+          hideLoading();
+          DATA.jadwal = DATA.jadwal.filter(function(j) { return String(j.id) !== String(id); });
+          showToast('Pendaftaran berhasil dihapus (Local Mode)');
+          renderRegTable();
+          renderDashboard();
+        }, 300);
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(r) {
+          hideLoading();
+          if (r.success) {
+            DATA.jadwal = DATA.jadwal.filter(function(j) { return String(j.id) !== String(id); });
+            showToast('Pendaftaran berhasil dihapus');
+            renderRegTable();
+            renderDashboard();
+          } else {
+            showToast(r.message, 'error');
+          }
+        })
+        .withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+        .deleteData('Jadwal', id);
+    });
+  }
+
+  // ========================================================
+  // DATA PASIEN
+  // ========================================================
+  function renderPasienTable() {
+    var pasien = DATA.pasien.slice();
+    var search = (document.getElementById('pasienSearch').value || '').toLowerCase();
+
+    if (search) {
+      pasien = pasien.filter(function(p) {
+        return String(p.nama).toLowerCase().indexOf(search) !== -1 ||
+               String(p.id).toLowerCase().indexOf(search) !== -1;
+      });
+    }
+
+    var tbody = document.getElementById('pasienTableBody');
+    if (pasien.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><span class="material-icons-round">people</span><p>Belum ada data pasien</p></div></td></tr>';
+      return;
+    }
+
+    var html = '';
+    pasien.forEach(function(p) {
+      var st = String(p.status).toLowerCase();
+      var badgeClass = st === 'aktif' ? 'badge-aktif' : 'badge-nonaktif';
+
+      html += '<tr>' +
+        '<td data-label="ID Pasien">' + escapeHtml(p.id) + '</td>' +
+        '<td data-label="Nama"><span class="td-name">' + escapeHtml(p.nama) + '</span></td>' +
+        '<td data-label="Jenis Kelamin">' + escapeHtml(p.jenisKelamin) + '</td>' +
+        '<td data-label="No. HP">' + escapeHtml(p.noHp) + '</td>' +
+        '<td data-label="Keluhan">' + escapeHtml(p.keluhan) + '</td>' +
+        '<td data-label="Tgl Daftar">' + formatDate(p.tglDaftar) + '</td>' +
+        '<td data-label="Status"><select class="status-select" onchange="updatePasienStatus(\'' + escapeHtml(p.id) + '\', this.value)">' +
+          '<option value="Aktif"' + (st === 'aktif' ? ' selected' : '') + '>Aktif</option>' +
+          '<option value="Nonaktif"' + (st === 'nonaktif' ? ' selected' : '') + '>Nonaktif</option>' +
+        '</select></td>' +
+      '</tr>';
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function updatePasienStatus(id, newStatus) {
+    showLoading();
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setTimeout(function() {
+        hideLoading();
+        DATA.pasien.forEach(function(p) {
+          if (String(p.id) === String(id)) p.status = newStatus;
+        });
+        showToast('Status pasien diperbarui (Local Mode)');
+      }, 300);
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        hideLoading();
+        if (r.success) {
+          DATA.pasien.forEach(function(p) {
+            if (String(p.id) === String(id)) p.status = newStatus;
+          });
+          showToast('Status pasien diperbarui');
+        } else {
+          showToast(r.message, 'error');
+        }
+      })
+      .withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+      .updateStatus('Pasien', id, newStatus);
+  }
+
+
+
+  // ========================================================
+  // JADWAL
+  // ========================================================
+  function renderJadwalTimeline() {
+    var today = new Date().toISOString().slice(0, 10);
+    var jadwalHariIni = DATA.jadwal.filter(function(j) {
+      var tgl = j.tanggal instanceof Date ? j.tanggal.toISOString().slice(0, 10) : String(j.tanggal).slice(0, 10);
+      if (currentUser && currentUser.role === 'terapis') {
+        return tgl === today && String(j.terapis) === String(currentUser.nama);
+      }
+      return tgl === today;
+    });
+
+    // Sort by jam
+    jadwalHariIni.sort(function(a, b) {
+      return String(a.jam).localeCompare(String(b.jam));
+    });
+
+    var container = document.getElementById('jadwalTimeline');
+
+    if (jadwalHariIni.length === 0) {
+      container.innerHTML = '<div class="empty-state"><span class="material-icons-round">event_busy</span><p>Tidak ada jadwal untuk hari ini</p></div>';
+      return;
+    }
+
+    var html = '';
+    jadwalHariIni.forEach(function(j) {
+      html += '<div class="timeline-item">' +
+        '<div class="timeline-time">' + formatTime(j.jam) + '</div>' +
+        '<div class="timeline-dot"></div>' +
+        '<div class="timeline-content">' +
+          '<h5>' + escapeHtml(j.namaPasien) + '</h5>' +
+          '<p>' + escapeHtml(j.jenisTerapi) + ' — ' + escapeHtml(j.terapis) + ' — ' + escapeHtml(j.ruang) + '</p>' +
+          '<span class="badge ' +
+            (String(j.status).toLowerCase() === 'selesai' ? 'badge-selesai' : String(j.status).toLowerCase() === 'dalam proses' ? 'badge-proses' : 'badge-menunggu') +
+          '" style="margin-top:6px">' + escapeHtml(j.status) + '</span>' +
+        '</div>' +
+      '</div>';
+    });
+
+    container.innerHTML = html;
+  }
+
+  function simpanJadwal() {
+    var pasienId = document.getElementById('jdwPasien').value;
+    var terapi = document.getElementById('jdwTerapi').value;
+    var terapist = document.getElementById('jdwTerapist').value;
+    var tanggal = document.getElementById('jdwTanggal').value;
+    var jam = document.getElementById('jdwJam').value;
+    var ruang = document.getElementById('jdwRuang').value;
+
+    if (!pasienId || !terapi || !terapist || !tanggal || !jam || !ruang) {
+      showToast('Harap lengkapi semua field!', 'warning');
+      return;
+    }
+
+    // Get patient name
+    var pasienNama = '';
+    DATA.pasien.forEach(function(p) {
+      if (String(p.id) === pasienId) pasienNama = p.nama;
+    });
+
+    // For terapis role, force their own name
+    if (currentUser && currentUser.role === 'terapis') {
+      terapist = currentUser.nama;
+    }
+
+    showLoading();
+
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setTimeout(function() {
+        hideLoading();
+        var mockJadwalId = 'APT' + ('000' + (DATA.jadwal.length + 1)).slice(-3);
+        var jadwalData = {
+          id: mockJadwalId,
+          idPasien: pasienId,
+          namaPasien: pasienNama,
+          jenisTerapi: terapi,
+          terapis: terapist,
+          tanggal: tanggal,
+          jam: jam,
+          ruang: ruang,
+          status: 'Menunggu'
+        };
+        DATA.jadwal.push(jadwalData);
+        showToast('Jadwal berhasil ditambahkan (Local Mode)');
+        closeAllPanels();
+        clearJadwalForm();
+        refreshCurrentPage();
+      }, 500);
+      return;
+    }
+
+    google.script.run.withSuccessHandler(function(jadwalId) {
+      var jadwalData = {
+        id: jadwalId,
+        idPasien: pasienId,
+        namaPasien: pasienNama,
+        jenisTerapi: terapi,
+        terapis: terapist,
+        tanggal: tanggal,
+        jam: jam,
+        ruang: ruang,
+        status: 'Menunggu'
+      };
+
+      google.script.run.withSuccessHandler(function(r) {
+        hideLoading();
+        if (r.success) {
+          DATA.jadwal.push(jadwalData);
+          showToast('Jadwal berhasil ditambahkan!');
+          closeAllPanels();
+          clearJadwalForm();
+          refreshCurrentPage();
+        } else {
+          showToast(r.message, 'error');
+        }
+      }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+      .addData('Jadwal', jadwalData);
+
+    }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+    .getNextId('Jadwal', 'APT');
+  }
+
+  function clearJadwalForm() {
+    ['jdwPasien','jdwTerapi','jdwTerapist','jdwTanggal','jdwJam','jdwRuang']
+      .forEach(function(id) { document.getElementById(id).value = ''; });
+  }
+
+  // ========================================================
+  // REKAM MEDIS
+  // ========================================================
+  function renderRMTable() {
+    var rm = DATA.rekamMedis.slice();
+    var search = (document.getElementById('rmSearch').value || '').toLowerCase();
+
+    // Role filter
+    if (currentUser && currentUser.role === 'terapis') {
+      rm = rm.filter(function(r) {
+        return String(r.pemeriksa) === String(currentUser.nama);
+      });
+    }
+
+    if (search) {
+      rm = rm.filter(function(r) {
+        return String(r.namaPasien).toLowerCase().indexOf(search) !== -1 ||
+               String(r.id).toLowerCase().indexOf(search) !== -1 ||
+               String(r.diagnosa).toLowerCase().indexOf(search) !== -1;
+      });
+    }
+
+    var tbody = document.getElementById('rmTableBody');
+    if (rm.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><span class="material-icons-round">folder_open</span><p>Belum ada rekam medis</p></div></td></tr>';
+      return;
+    }
+
+    var html = '';
+    rm.forEach(function(r) {
+      var st = String(r.status).toLowerCase();
+      var badgeClass = st === 'aktif' ? 'badge-aktif' : 'badge-nonaktif';
+
+      html += '<tr>' +
+        '<td data-label="ID Rekam">' + escapeHtml(r.id) + '</td>' +
+        '<td data-label="Nama Pasien"><span class="td-name">' + escapeHtml(r.namaPasien) + '</span></td>' +
+        '<td data-label="Diagnosa">' + escapeHtml(r.diagnosa) + '</td>' +
+        '<td data-label="Rekomendasi">' + escapeHtml(r.rekomendasiTerapi) + '</td>' +
+        '<td data-label="Pemeriksa">' + escapeHtml(r.pemeriksa) + '</td>' +
+        '<td data-label="Tgl Periksa">' + formatDate(r.tglPeriksa) + '</td>' +
+        '<td data-label="Status"><select class="status-select" onchange="updateRMStatus(\'' + escapeHtml(r.id) + '\', this.value)">' +
+          '<option value="Aktif"' + (st === 'aktif' ? ' selected' : '') + '>Aktif</option>' +
+          '<option value="Nonaktif"' + (st === 'nonaktif' ? ' selected' : '') + '>Nonaktif</option>' +
+        '</select></td>' +
+      '</tr>';
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function updateRMStatus(id, newStatus) {
+    showLoading();
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setTimeout(function() {
+        hideLoading();
+        DATA.rekamMedis.forEach(function(rm) {
+          if (String(rm.id) === String(id)) rm.status = newStatus;
+        });
+        showToast('Status rekam medis diperbarui (Local Mode)');
+      }, 300);
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        hideLoading();
+        if (r.success) {
+          DATA.rekamMedis.forEach(function(rm) {
+            if (String(rm.id) === String(id)) rm.status = newStatus;
+          });
+          showToast('Status rekam medis diperbarui');
+        } else {
+          showToast(r.message, 'error');
+        }
+      })
+      .withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+      .updateStatus('RekamMedis', id, newStatus);
+  }
+
+  function simpanRekamMedis() {
+    var pasienId = document.getElementById('rmPasien').value;
+    var diagnosa = document.getElementById('rmDiagnosa').value.trim();
+    var terapi = document.getElementById('rmTerapi').value;
+    var catatan = document.getElementById('rmCatatan').value.trim();
+    var pemeriksa = document.getElementById('rmPemeriksa').value;
+    var tglPeriksa = document.getElementById('rmTglPeriksa').value;
+
+    if (!pasienId || !diagnosa || !pemeriksa || !tglPeriksa) {
+      showToast('Harap lengkapi semua field wajib!', 'warning');
+      return;
+    }
+
+    var pasienNama = '';
+    DATA.pasien.forEach(function(p) {
+      if (String(p.id) === pasienId) pasienNama = p.nama;
+    });
+
+    // For terapis role, force their own name as pemeriksa
+    if (currentUser && currentUser.role === 'terapis') {
+      pemeriksa = currentUser.nama;
+    }
+
+    showLoading();
+
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setTimeout(function() {
+        hideLoading();
+        var mockRMId = 'MR' + ('000' + (DATA.rekamMedis.length + 1)).slice(-3);
+        var rmData = {
+          id: mockRMId,
+          idPasien: pasienId,
+          namaPasien: pasienNama,
+          diagnosa: diagnosa,
+          rekomendasiTerapi: terapi,
+          catatan: catatan,
+          pemeriksa: pemeriksa,
+          tglPeriksa: tglPeriksa,
+          status: 'Aktif'
+        };
+        DATA.rekamMedis.push(rmData);
+        showToast('Rekam medis berhasil ditambahkan (Local Mode)');
+        closeAllPanels();
+        clearRMForm();
+        refreshCurrentPage();
+      }, 500);
+      return;
+    }
+
+    google.script.run.withSuccessHandler(function(rmId) {
+      var rmData = {
+        id: rmId,
+        idPasien: pasienId,
+        namaPasien: pasienNama,
+        diagnosa: diagnosa,
+        rekomendasiTerapi: terapi,
+        catatan: catatan,
+        pemeriksa: pemeriksa,
+        tglPeriksa: tglPeriksa,
+        status: 'Aktif'
+      };
+
+      google.script.run.withSuccessHandler(function(r) {
+        hideLoading();
+        if (r.success) {
+          DATA.rekamMedis.push(rmData);
+          showToast('Rekam medis berhasil ditambahkan!');
+          closeAllPanels();
+          clearRMForm();
+          refreshCurrentPage();
+        } else {
+          showToast(r.message, 'error');
+        }
+      }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+      .addData('RekamMedis', rmData);
+
+    }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+    .getNextId('RekamMedis', 'MR');
+  }
+
+  function clearRMForm() {
+    ['rmPasien','rmDiagnosa','rmTerapi','rmCatatan','rmPemeriksa','rmTglPeriksa']
+      .forEach(function(id) { document.getElementById(id).value = ''; });
+  }
+
+  // ========================================================
+  // TERAPIS
+  // ========================================================
+  function renderTerapisGrid() {
+    var container = document.getElementById('terapisGrid');
+
+    if (DATA.terapis.length === 0) {
+      container.innerHTML = '<div class="empty-state"><span class="material-icons-round">medical_services</span><p>Belum ada data terapis</p></div>';
+      return;
+    }
+
+    var html = '';
+    DATA.terapis.forEach(function(t) {
+      // Count sessions
+      var totalSesi = 0, hariIni = 0;
+      var today = new Date().toISOString().slice(0, 10);
+      DATA.jadwal.forEach(function(j) {
+        if (String(j.terapis) === String(t.nama)) {
+          totalSesi++;
+          var tgl = j.tanggal instanceof Date ? j.tanggal.toISOString().slice(0, 10) : String(j.tanggal).slice(0, 10);
+          if (tgl === today) hariIni++;
+        }
+      });
+
+      html += '<div class="info-card">' +
+        '<div class="card-avatar">' + getInitials(t.nama) + '</div>' +
+        '<h4>' + escapeHtml(t.nama) + '</h4>' +
+        '<div class="card-spec">' + escapeHtml(t.spesialisasi) + '</div>' +
+        '<div class="card-desc">' + escapeHtml(t.deskripsi) + '</div>' +
+        '<div class="card-meta"><span class="material-icons-round">schedule</span> Shift: ' + formatTime(t.shiftMulai) + ' - ' + formatTime(t.shiftSelesai) + '</div>' +
+        '<div class="card-stats">' +
+          '<div class="card-stat-item"><div class="num">' + totalSesi + '</div><div class="lbl">Total Sesi</div></div>' +
+          '<div class="card-stat-item"><div class="num">' + hariIni + '</div><div class="lbl">Hari Ini</div></div>' +
+        '</div>' +
+      '</div>';
+    });
+
+    container.innerHTML = html;
+  }
+
+  function simpanTerapis() {
+    var nama = document.getElementById('trNama').value.trim();
+    var spesialisasi = document.getElementById('trSpesialisasi').value.trim();
+    var deskripsi = document.getElementById('trDeskripsi').value.trim();
+    var shiftMulai = document.getElementById('trShiftMulai').value;
+    var shiftSelesai = document.getElementById('trShiftSelesai').value;
+
+    if (!nama || !spesialisasi) {
+      showToast('Nama dan spesialisasi wajib diisi!', 'warning');
+      return;
+    }
+
+    showLoading();
+
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setTimeout(function() {
+        hideLoading();
+        var mockTrId = 'PHY' + ('000' + (DATA.terapis.length + 1)).slice(-3);
+        var trData = {
+          id: mockTrId,
+          nama: nama,
+          spesialisasi: spesialisasi,
+          deskripsi: deskripsi,
+          shiftMulai: shiftMulai,
+          shiftSelesai: shiftSelesai
+        };
+        DATA.terapis.push(trData);
+        showToast('Terapis berhasil ditambahkan (Local Mode)');
+        closeAllPanels();
+        clearTerapisForm();
+        refreshCurrentPage();
+      }, 500);
+      return;
+    }
+
+    google.script.run.withSuccessHandler(function(trId) {
+      var trData = {
+        id: trId,
+        nama: nama,
+        spesialisasi: spesialisasi,
+        deskripsi: deskripsi,
+        shiftMulai: shiftMulai,
+        shiftSelesai: shiftSelesai
+      };
+
+      google.script.run.withSuccessHandler(function(r) {
+        hideLoading();
+        if (r.success) {
+          DATA.terapis.push(trData);
+          showToast('Terapis berhasil ditambahkan!');
+          closeAllPanels();
+          clearTerapisForm();
+          refreshCurrentPage();
+        } else {
+          showToast(r.message, 'error');
+        }
+      }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+      .addData('Terapis', trData);
+
+    }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+    .getNextId('Terapis', 'PHY');
+  }
+
+  function clearTerapisForm() {
+    ['trNama','trSpesialisasi','trDeskripsi','trShiftMulai','trShiftSelesai']
+      .forEach(function(id) { document.getElementById(id).value = ''; });
+  }
+
+  // ========================================================
+  // JENIS TERAPI
+  // ========================================================
+  function renderJenisTerapiGrid() {
+    var container = document.getElementById('jenisTerapiGrid');
+
+    if (DATA.jenisTerapi.length === 0) {
+      container.innerHTML = '<div class="empty-state"><span class="material-icons-round">healing</span><p>Belum ada jenis terapi</p></div>';
+      return;
+    }
+
+    var html = '';
+    DATA.jenisTerapi.forEach(function(jt) {
+      html += '<div class="info-card terapi-card">' +
+        '<div class="card-avatar"><span class="material-icons-round" style="font-size:24px">healing</span></div>' +
+        '<div class="card-id">' + escapeHtml(jt.id) + '</div>' +
+        '<h4>' + escapeHtml(jt.nama) + '</h4>' +
+        '<div class="card-desc">' + escapeHtml(jt.deskripsi) + '</div>' +
+        '<div class="card-durasi"><span class="material-icons-round" style="font-size:14px">timer</span> ' + escapeHtml(jt.durasi) + ' menit</div>' +
+      '</div>';
+    });
+
+    container.innerHTML = html;
+  }
+
+  function simpanJenisTerapi() {
+    var nama = document.getElementById('jtNama').value.trim();
+    var deskripsi = document.getElementById('jtDeskripsi').value.trim();
+    var durasi = document.getElementById('jtDurasi').value;
+
+    if (!nama || !durasi) {
+      showToast('Nama dan durasi wajib diisi!', 'warning');
+      return;
+    }
+
+    showLoading();
+
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setTimeout(function() {
+        hideLoading();
+        var mockJtId = 'TRP' + ('000' + (DATA.jenisTerapi.length + 1)).slice(-3);
+        var jtData = {
+          id: mockJtId,
+          nama: nama,
+          deskripsi: deskripsi,
+          durasi: durasi
+        };
+        DATA.jenisTerapi.push(jtData);
+        showToast('Jenis terapi berhasil ditambahkan (Local Mode)');
+        closeAllPanels();
+        clearJenisTerapiForm();
+        refreshCurrentPage();
+      }, 500);
+      return;
+    }
+
+    google.script.run.withSuccessHandler(function(jtId) {
+      var jtData = {
+        id: jtId,
+        nama: nama,
+        deskripsi: deskripsi,
+        durasi: durasi
+      };
+
+      google.script.run.withSuccessHandler(function(r) {
+        hideLoading();
+        if (r.success) {
+          DATA.jenisTerapi.push(jtData);
+          showToast('Jenis terapi berhasil ditambahkan!');
+          closeAllPanels();
+          clearJenisTerapiForm();
+          refreshCurrentPage();
+        } else {
+          showToast(r.message, 'error');
+        }
+      }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+      .addData('JenisTerapi', jtData);
+
+    }).withFailureHandler(function(err) { hideLoading(); showToast('Error: ' + err.message, 'error'); })
+    .getNextId('JenisTerapi', 'TRP');
+  }
+
+  function clearJenisTerapiForm() {
+    ['jtNama','jtDeskripsi','jtDurasi']
+      .forEach(function(id) { document.getElementById(id).value = ''; });
+  }
+
+  // ========================================================
+  // LAPORAN
+  // ========================================================
+  function renderLaporan() {
+    var totalPasien = DATA.pasien.length;
+    var sesiSelesai = 0, sesiMenunggu = 0;
+    var terapiCount = {};
+
+    DATA.jadwal.forEach(function(j) {
+      var st = String(j.status).toLowerCase();
+      if (st === 'selesai') sesiSelesai++;
+      if (st === 'menunggu') sesiMenunggu++;
+
+      var terapi = String(j.jenisTerapi);
+      if (terapi) {
+        terapiCount[terapi] = (terapiCount[terapi] || 0) + 1;
+      }
+    });
+
+    var totalSesi = DATA.jadwal.length;
+    var kehadiran = totalSesi > 0 ? Math.round((sesiSelesai / totalSesi) * 100) : 0;
+
+    // Find favorite therapy
+    var terapiFavorit = '-';
+    var maxCount = 0;
+    for (var key in terapiCount) {
+      if (terapiCount[key] > maxCount) {
+        maxCount = terapiCount[key];
+        terapiFavorit = key;
+      }
+    }
+
+    // Stats
+    document.getElementById('reportStats').innerHTML =
+      '<div class="stat-card"><div class="stat-label">Total Pasien</div><div class="stat-value">' + totalPasien + '</div></div>' +
+      '<div class="stat-card green"><div class="stat-label">Sesi Selesai</div><div class="stat-value">' + sesiSelesai + '</div></div>' +
+      '<div class="stat-card blue"><div class="stat-label">Tingkat Kehadiran</div><div class="stat-value">' + kehadiran + '%</div></div>' +
+      '<div class="stat-card orange"><div class="stat-label">Sesi Menunggu</div><div class="stat-value">' + sesiMenunggu + '</div></div>' +
+      '<div class="stat-card purple"><div class="stat-label">Terapi Favorit</div><div class="stat-value text-sm">' + escapeHtml(terapiFavorit) + '</div></div>';
+
+    // Distribution chart
+    var distribusi = [];
+    for (var t in terapiCount) {
+      distribusi.push({ nama: t, jumlah: terapiCount[t] });
+    }
+    distribusi.sort(function(a, b) { return b.jumlah - a.jumlah; });
+
+    var maxVal = distribusi.length > 0 ? distribusi[0].jumlah : 1;
+    var chartHtml = '';
+
+    if (distribusi.length === 0) {
+      chartHtml = '<div class="empty-state"><span class="material-icons-round">bar_chart</span><p>Belum ada data distribusi terapi</p></div>';
+    } else {
+      distribusi.forEach(function(d) {
+        var pct = Math.round((d.jumlah / maxVal) * 100);
+        chartHtml += '<div class="bar-item">' +
+          '<div class="bar-label">' + escapeHtml(d.nama) + '</div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%">' + d.jumlah + ' pasien</div></div>' +
+        '</div>';
+      });
+    }
+
+    document.getElementById('reportChart').innerHTML = chartHtml;
+  }
+
+  // ========================================================
+  // CEK PASIEN
+  // ========================================================
+  function cekPasien() {
+    var patientId = document.getElementById('cekPasienInput').value.trim().toUpperCase();
+    if (!patientId) {
+      showToast('Masukkan ID pasien!', 'warning');
+      return;
+    }
+
+    var patient = DATA.pasien.find(function(p) { return String(p.id).toUpperCase() === patientId; });
+    if (!patient) {
+      document.getElementById('cekPasienResult').innerHTML =
+        '<div class="empty-state"><span class="material-icons-round">person_off</span><p>Pasien dengan ID "' + escapeHtml(patientId) + '" tidak ditemukan</p></div>';
+      return;
+    }
+
+    // Get stats
+    var jadwalPasien = DATA.jadwal.filter(function(j) { return String(j.idPasien) === String(patient.id); });
+    var rmPasien = DATA.rekamMedis.filter(function(r) { return String(r.idPasien) === String(patient.id); });
+
+    var totalSesi = jadwalPasien.length;
+    var selesai = 0, menunggu = 0, proses = 0;
+    jadwalPasien.forEach(function(j) {
+      var st = String(j.status).toLowerCase();
+      if (st === 'selesai') selesai++;
+      else if (st === 'menunggu') menunggu++;
+      else if (st === 'dalam proses') proses++;
+    });
+
+    var html =
+      '<div class="patient-profile">' +
+        '<div class="profile-card">' +
+          '<div class="avatar-lg">' + getInitials(patient.nama) + '</div>' +
+          '<h4>' + escapeHtml(patient.nama) + '</h4>' +
+          '<div style="margin-bottom:4px"><span class="badge badge-aktif">' + escapeHtml(patient.id) + '</span> <span class="badge ' +
+            (String(patient.status).toLowerCase() === 'aktif' ? 'badge-aktif' : 'badge-nonaktif') + '">' + escapeHtml(patient.status) + '</span></div>' +
+          '<div class="profile-info-row"><span class="material-icons-round">wc</span> ' + escapeHtml(patient.jenisKelamin) + '</div>' +
+          '<div class="profile-info-row"><span class="material-icons-round">phone</span> ' + escapeHtml(patient.noHp) + '</div>' +
+          '<div class="profile-info-row"><span class="material-icons-round">description</span> ' + escapeHtml(patient.keluhan) + '</div>' +
+          '<div class="profile-info-row"><span class="material-icons-round">event</span> Terdaftar: ' + formatDate(patient.tglDaftar) + '</div>' +
+        '</div>' +
+
+        '<div class="patient-stats-grid">' +
+          '<div class="patient-stat-card"><div class="num">' + totalSesi + '</div><div class="lbl">Total Sesi</div></div>' +
+          '<div class="patient-stat-card green"><div class="num">' + selesai + '</div><div class="lbl">Selesai</div></div>' +
+          '<div class="patient-stat-card orange"><div class="num">' + menunggu + '</div><div class="lbl">Menunggu</div></div>' +
+          '<div class="patient-stat-card blue"><div class="num">' + proses + '</div><div class="lbl">Dalam Proses</div></div>' +
+        '</div>' +
+      '</div>';
+
+    // Riwayat Jadwal
+    if (jadwalPasien.length > 0) {
+      html += '<div class="card-panel" style="margin-bottom:16px"><div class="card-panel-header"><h4>Riwayat Jadwal</h4></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Jenis Terapi</th><th>Terapis</th><th>Tanggal</th><th>Jam</th><th>Ruang</th><th>Status</th></tr></thead><tbody>';
+
+      jadwalPasien.forEach(function(j) {
+        var badgeClass = String(j.status).toLowerCase() === 'selesai' ? 'badge-selesai' :
+                        String(j.status).toLowerCase() === 'dalam proses' ? 'badge-proses' : 'badge-menunggu';
+        html += '<tr>' +
+          '<td>' + escapeHtml(j.id) + '</td>' +
+          '<td>' + escapeHtml(j.jenisTerapi) + '</td>' +
+          '<td>' + escapeHtml(j.terapis) + '</td>' +
+          '<td>' + formatDate(j.tanggal) + '</td>' +
+          '<td>' + formatTime(j.jam) + '</td>' +
+          '<td>' + escapeHtml(j.ruang) + '</td>' +
+          '<td><span class="badge ' + badgeClass + '">' + escapeHtml(j.status) + '</span></td>' +
+        '</tr>';
+      });
+
+      html += '</tbody></table></div></div>';
+    }
+
+    // Riwayat Rekam Medis
+    if (rmPasien.length > 0) {
+      html += '<div class="card-panel"><div class="card-panel-header"><h4>Riwayat Rekam Medis</h4></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Diagnosa</th><th>Rekomendasi</th><th>Pemeriksa</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>';
+
+      rmPasien.forEach(function(r) {
+        var badgeClass = String(r.status).toLowerCase() === 'aktif' ? 'badge-aktif' : 'badge-nonaktif';
+        html += '<tr>' +
+          '<td>' + escapeHtml(r.id) + '</td>' +
+          '<td>' + escapeHtml(r.diagnosa) + '</td>' +
+          '<td>' + escapeHtml(r.rekomendasiTerapi) + '</td>' +
+          '<td>' + escapeHtml(r.pemeriksa) + '</td>' +
+          '<td>' + formatDate(r.tglPeriksa) + '</td>' +
+          '<td><span class="badge ' + badgeClass + '">' + escapeHtml(r.status) + '</span></td>' +
+        '</tr>';
+      });
+
+      html += '</tbody></table></div></div>';
+    }
+
+    document.getElementById('cekPasienResult').innerHTML = html;
+  }
+
+  // ========================================================
+  // SLIDE PANEL
+  // ========================================================
+  function openPanel(panelId) {
+    document.getElementById('panelOverlay').classList.add('open');
+    document.getElementById(panelId).classList.add('open');
+
+    // Populate dropdowns
+    populateDropdowns(panelId);
+  }
+
+  function closeAllPanels() {
+    document.getElementById('panelOverlay').classList.remove('open');
+    document.querySelectorAll('.slide-panel').forEach(function(p) { p.classList.remove('open'); });
+  }
+
+  function populateDropdowns(panelId) {
+    // Jenis Terapi options
+    var terapiOptions = '<option value="">Pilih jenis terapi</option>';
+    DATA.jenisTerapi.forEach(function(jt) {
+      terapiOptions += '<option value="' + escapeHtml(jt.nama) + '">' + escapeHtml(jt.nama) + '</option>';
+    });
+
+    // Terapis options
+    var terapistOptions = '<option value="">Pilih terapis</option>';
+    DATA.terapis.forEach(function(t) {
+      terapistOptions += '<option value="' + escapeHtml(t.nama) + '">' + escapeHtml(t.nama) + '</option>';
+    });
+
+    // Pasien options
+    var pasienOptions = '<option value="">Pilih pasien</option>';
+    DATA.pasien.forEach(function(p) {
+      pasienOptions += '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.nama) + ' (' + escapeHtml(p.id) + ')</option>';
+    });
+
+    if (panelId === 'pendaftaranPanel') {
+      document.getElementById('regTerapi').innerHTML = terapiOptions;
+      document.getElementById('regTerapist').innerHTML = terapistOptions;
+    } else if (panelId === 'jadwalPanel') {
+      document.getElementById('jdwPasien').innerHTML = pasienOptions;
+      document.getElementById('jdwTerapi').innerHTML = terapiOptions;
+
+      if (currentUser && currentUser.role === 'terapis') {
+        document.getElementById('jdwTerapist').innerHTML = '<option value="' + escapeHtml(currentUser.nama) + '">' + escapeHtml(currentUser.nama) + '</option>';
+      } else {
+        document.getElementById('jdwTerapist').innerHTML = terapistOptions;
+      }
+    } else if (panelId === 'rekamMedisPanel') {
+      document.getElementById('rmPasien').innerHTML = pasienOptions;
+      document.getElementById('rmTerapi').innerHTML = terapiOptions;
+
+      if (currentUser && currentUser.role === 'terapis') {
+        document.getElementById('rmPemeriksa').innerHTML = '<option value="' + escapeHtml(currentUser.nama) + '">' + escapeHtml(currentUser.nama) + '</option>';
+      } else {
+        document.getElementById('rmPemeriksa').innerHTML = terapistOptions;
+      }
+    }
+  }
+
+  // Close detail modal when clicking outside
+  document.getElementById('detailModalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeDetailModal();
+  });
+</script>
+
+</body>
+</html>
